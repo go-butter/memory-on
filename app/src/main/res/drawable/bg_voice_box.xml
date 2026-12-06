@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma voice_recog / chat_input (65:2137): 323x172, 모서리 25, #F6F6F6 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/best_light_gray" />
+    <corners android:radius="25dp" />
+</shape>

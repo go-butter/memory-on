@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 큰글씨 모드 pill (꺼짐): 연한 회색 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/light_gray" />
+    <corners android:radius="24dp" />
+</shape>

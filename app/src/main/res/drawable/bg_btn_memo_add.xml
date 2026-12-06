@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "+ 메모 추가" 버튼: 350x57, radius 25, #FFDDD1 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/lightmid_dark_pink" />
+    <corners android:radius="25dp" />
+</shape>

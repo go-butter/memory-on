@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 큰글씨 모드 pill (켜짐): 민트로 채움. 흰 글자 대비를 위해 dark_mint를 씀 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/dark_mint" />
+    <corners android:radius="24dp" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 공유할 QR 이미지는 앱 cache 디렉터리의 share_qr 폴더에만 둠 -->
+<paths>
+    <cache-path name="share_qr" path="share_qr/" />
+</paths>

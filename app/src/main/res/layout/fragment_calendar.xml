@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma calendar_scoll (153:2738). y는 상태바 45dp를 뺀 값 (MainActivity가 상태바 inset을 padding으로 줌) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:id="@+id/layout_calendar_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="76dp">
+
+        <!-- top: Figma y 48 -> 3, 높이 50 -->
+        <FrameLayout
+            android:id="@+id/layout_calendar_header"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/calendar_title"
+                android:textColor="@color/text"
+                android:textSize="27sp" />
+        </FrameLayout>
+
+        <!-- cal card: Figma 30/105/335/366. 위 top 끝(y 98)에서 7 아래, 오른쪽 여백 25 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="366dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginEnd="25dp"
+            android:background="@drawable/bg_cal_card">
+
+            <CalendarView
+                android:id="@+id/calendar_view"
+                style="@style/Widget.Memory_on.CalendarView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:theme="@style/ThemeOverlay.Memory_on.CalendarView" />
+        </FrameLayout>
+
+        <!-- bottom block: Figma 27/497/336/319. cal card 끝(y 471)에서 26 아래 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="27dp"
+            android:layout_marginTop="26dp"
+            android:layout_marginEnd="27dp"
+            android:orientation="vertical">
+
+            <!-- selected_day(2/0/189/32) + 일정 추가 pill(231/0/105/27) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:minHeight="32dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:minHeight="32dp"
+                    android:orientation="horizontal">
+
+                    <!-- 원 32x32 안에 20.5dp 아이콘 (Figma 5.5 inset) -->
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_cal_icon_circle">
+
+                        <ImageView
+                            android:layout_width="20.5dp"
+                            android:layout_height="20.5dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/main_pink" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/text_selected_day"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/nanum_square_round_extrabold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/text"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_add_schedule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_add_schedule_pill"
+                    android:gravity="center_vertical"
+                    android:minHeight="27dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_marginStart="12dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_add" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="14dp"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:includeFontPadding="false"
+                        android:text="@string/calendar_add_schedule"
+                        android:textColor="@color/dark_mint"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 일정 card: Figma card는 row 끝에서 8 아래. 위 19, 아래 20, 좌우 15 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_schedule_card"
+                android:orientation="vertical"
+                android:paddingStart="15dp"
+                android:paddingTop="19dp"
+                android:paddingEnd="15dp"
+                android:paddingBottom="20dp">
+
+                <LinearLayout
+                    android:id="@+id/list_schedule"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- Figma에 없는 디자인 -->
+                <TextView
+                    android:id="@+id/text_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:gravity="center"
+                    android:text="@string/calendar_empty"
+                    android:textColor="@color/gray"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

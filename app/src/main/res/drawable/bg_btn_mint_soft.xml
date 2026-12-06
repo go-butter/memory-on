@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma add_person_bg (warning): mint 단색, 모서리 25 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/mint" />
+    <corners android:radius="25dp" />
+</shape>

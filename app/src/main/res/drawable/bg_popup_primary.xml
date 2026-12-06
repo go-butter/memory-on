@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 팝업 위쪽 버튼 (저장하기, 계속 쓰기): 288x57 (Figma 275에서 넓힘), radius 25, #FFA692 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/middark_pink" />
+    <corners android:radius="25dp" />
+</shape>

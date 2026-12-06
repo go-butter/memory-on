@@ -1,0 +1,533 @@
+<resources>
+    <string name="app_name">누구예요</string>
+
+    <string name="result_match">%s님이에요</string>
+    <string name="result_unsure">잘 모르겠어요. 얼굴을 정면으로 다시 비춰 주세요</string>
+    <string name="result_no_face">얼굴이 잘 보이게 다시 비춰 주세요</string>
+    <string name="result_multiple_faces">한 명씩 비춰 주세요</string>
+    <string name="result_nobody_registered">먼저 가족을 등록해 주세요</string>
+    <string name="error_camera">카메라를 사용할 수 없어요. 앱을 다시 실행해 주세요</string>
+    <string name="error_analysis">얼굴을 분석하지 못했어요. 다시 시도해 주세요</string>
+    <string name="error_storage">저장된 정보를 불러오거나 저장하지 못했어요</string>
+
+    <!-- 화면 공통 -->
+    <string name="btn_ok">확인</string>
+    <string name="btn_dialog_cancel">취소</string>
+
+    <!-- 하단 탭 -->
+    <string name="nav_home">홈</string>
+    <string name="nav_calendar">캘린더</string>
+    <string name="nav_memo">기억 노트</string>
+    <string name="nav_myinfo">내 정보</string>
+
+    <!-- 홈 (home_v4). 문구는 Figma mock 그대로임. -->
+    <!-- 저장한 성함이 있으면 "<성함>님,", 없으면 이름 없는 인사 -->
+    <string name="home_greeting_named">%1$s님,</string>
+    <string name="home_greeting_neutral">안녕하세요,</string>
+    <string name="home_greeting_line2">오늘도 좋은 하루예요!</string>
+    <string name="home_cta_camera">누구인지 확인하기</string>
+    <string name="home_cta_chat">AI비서에게 물어보기</string>
+    <string name="home_today_schedule_title">오늘의 일정</string>
+    <string name="home_view_calendar">달력 보기</string>
+    <string name="home_today_empty">오늘은 일정이 없어요</string>
+    <string name="home_today_more">더 보기</string>
+    <string name="home_recent_scan_title">최근 알아 본 사람</string>
+    <string name="home_recent_scan_today">오늘 %1$s %2$d:%3$02d에 알아봤어요</string>
+    <string name="home_recent_scan_yesterday">어제 알아봤어요</string>
+    <string name="home_recent_scan_days_ago">%1$d일 전에 알아봤어요</string>
+    <string name="cd_home_recent_scan_view_all">최근 알아 본 사람 전체 보기</string>
+    <string name="recent_scans_empty">아직 알아본 분이 없어요.\n카메라로 비춰 보세요.</string>
+    <string name="cd_recent_scan_row">%1$s, %2$s. 누르면 메모를 볼 수 있어요</string>
+    <string name="home_recent_scan_am">오전</string>
+    <string name="home_recent_scan_pm">오후</string>
+
+    <!-- 캘린더 (calendar_scoll) -->
+    <string name="calendar_title">달력</string>
+    <string name="calendar_add_schedule">일정 추가</string>
+    <string name="calendar_selected_day">%1$d.%2$d. (%3$s)</string>
+    <string name="calendar_period_am">오전</string>
+    <string name="calendar_period_pm">오후</string>
+    <string name="calendar_time_format">%1$d:%2$02d</string>
+    <!-- Figma에 없는 디자인 -->
+    <string name="calendar_empty">일정이 없어요</string>
+    <string-array name="weekday_short">
+        <item>일</item>
+        <item>월</item>
+        <item>화</item>
+        <item>수</item>
+        <item>목</item>
+        <item>금</item>
+        <item>토</item>
+    </string-array>
+
+    <!-- 메모 (memo) -->
+    <string name="memo_list_title">기억 노트</string>
+    <string name="memo_list_registered">등록된 사람</string>
+    <string name="memo_list_add_person">+ 사람 추가하기</string>
+    <string name="memo_list_empty">아직 등록된 분이 없어요</string>
+    <!-- Figma에 없는 문구 -->
+    <string name="memo_list_no_memo">아직 메모가 없어요</string>
+    <string name="memo_detail_past">지난 메모</string>
+    <string name="memo_detail_view_all">전체 보기</string>
+    <string name="memo_detail_add">+ 메모 추가</string>
+    <string name="cd_memo_edit">메모 수정</string>
+    <string name="memo_date_format">%1$d.%2$02d.%3$02d (%4$s)</string>
+    <string name="memo_write_title">새 메모</string>
+    <string name="memo_write_hint_ai">함께하는 일정, 관심사를 적어 주세요.\nAI 비서에게 물어보면 찾아 줘요!\n민감한 정보는 적지 말아 주세요 :)</string>
+    <string name="memo_write_voice">눌러서 말로 입력하기</string>
+    <string name="cd_memo_mic">말로 입력하기</string>
+    <string name="memo_write_add_cal">캘린더에 추가</string>
+    <string name="memo_write_save">저장하기</string>
+    <string name="memo_write_voice_confirm">입력</string>
+    <string name="memo_write_empty">메모 내용을 적어 주세요</string>
+    <string name="memo_write_save_failed">메모를 저장하지 못했어요</string>
+    <string name="memo_write_schedule_saved">메모와 일정을 저장했어요</string>
+    <string name="memo_write_schedule_failed">메모는 저장했지만 일정은 저장하지 못했어요</string>
+    <!-- 메모에서 찾은 일정 팝업 -->
+    <string name="memo_suggest_title">메모에서 찾은 일정</string>
+    <string name="memo_suggest_pick_date">날짜를 골라 주세요</string>
+    <string name="memo_suggest_pick_period">오전/오후를 골라 주세요</string>
+    <string name="memo_suggest_pick_time">시간을 골라 주세요</string>
+    <string name="memo_suggest_save">이대로 저장</string>
+    <string name="memo_suggest_edit">고치기</string>
+    <string name="memo_suggest_memo_only">일정 없이 메모만 저장</string>
+    <string name="memo_suggest_hour">%1$d시</string>
+    <string name="memo_suggest_hour_minute">%1$d시 %2$d분</string>
+    <string name="memo_nothing_title">메모에서 일정을\n찾지 못했어요</string>
+    <string name="memo_nothing_message">날짜나 시간이\n적혀 있지 않아요</string>
+    <string name="memo_nothing_memo_only">메모만 저장</string>
+    <string name="memo_nothing_add">일정 직접 추가</string>
+    <!-- 저장/나가기 팝업 (memo_write_save_addcal, memo_write_save_notaddcal, memo_write_save_exit).
+         Figma 두 저장 팝업은 프레임 이름과 문구가 서로 바뀌어 있어서 문구 뜻을 따름 -->
+    <string name="memo_popup_save_title">이대로 저장할까요?</string>
+    <string name="memo_popup_cal_off">캘린더에는 추가되지 않아요</string>
+    <string name="memo_popup_save">저장하기</string>
+    <string name="memo_popup_reedit">다시 수정하기</string>
+    <string name="guardian_retry">다시 시도</string>
+    <string name="memo_popup_exit_title">저장하지 않고 나갈까요?</string>
+    <string name="memo_popup_exit_msg">지금 나가면 작성한\n내용이 사라져요 :(</string>
+    <string name="memo_popup_keep">계속 쓰기</string>
+    <string name="memo_popup_exit">나가기</string>
+    <!-- 메모 수정/삭제 (Figma memo_edit_write 112:322, memo_edit_delete 113:674) -->
+    <string name="memo_edit_title">메모 수정</string>
+    <string name="memo_edit_done">수정 완료</string>
+    <string name="memo_edit_delete">메모 삭제</string>
+    <string name="memo_edit_created">작성</string>
+    <string name="memo_edit_updated">수정</string>
+    <string name="memo_popup_delete_title">이 메모를 삭제할까요?</string>
+    <string name="memo_popup_delete_msg">삭제하면 다시\n되돌릴 수 없어요</string>
+    <string name="memo_popup_delete">삭제하기</string>
+    <string name="memo_popup_cancel">취소</string>
+    <!-- Figma에 없는 문구 -->
+    <string name="memo_edit_save_failed">메모를 수정하지 못했어요</string>
+    <string name="memo_delete_failed">메모를 지우지 못했어요</string>
+    <string name="memo_load_failed">메모를 불러오지 못했어요</string>
+    <!-- 전체 요약 (Figma 이름은 "통합 메모". Figma에 없는 디자인) -->
+    <string name="person_note_title">전체 요약</string>
+    <string name="person_note_no_secret">아직 비밀 메모가 없어요</string>
+    <string name="memo_secret_only">비밀 메모만 있어요</string>
+    <string name="secret_unreadable">읽을 수 없는 비밀 메모예요</string>
+
+    <!-- 내 정보 (my_info) -->
+    <string name="my_info_title">내 정보</string>
+
+    <!-- 각 화면 제목 -->
+    <string name="title_ai_chat">대화하기</string>
+    <string name="title_add_schedule">일정 추가</string>
+    <string name="add_schedule_cancel">취소</string>
+    <string name="add_schedule_save">저장</string>
+    <string name="add_schedule_hint_title">눌러서 일정 제목 입력하기</string>
+    <string name="add_schedule_hint_place">눌러서 위치 입력하기</string>
+    <string name="add_schedule_label_date">날짜</string>
+    <string name="add_schedule_label_time">시간</string>
+    <string name="add_schedule_label_people">함께하는 사람</string>
+    <string name="add_schedule_people_hint">선택하기</string>
+    <string name="add_schedule_date_format">%1$d년 %2$d월 %3$d일 (%4$s)</string>
+    <string name="add_schedule_time_format">%1$s %2$d:%3$02d</string>
+    <string name="add_schedule_label_ai_memo">AI 메모</string>
+    <string name="add_schedule_label_secret_memo">비밀 메모</string>
+    <string name="add_schedule_hint_ai_memo">함께하는 일정, 관심사, 기억해 두면\n좋은 내용을 입력해 주세요.\n\nAI 비서에게 물어보면 찾아 줘요!</string>
+    <string name="add_schedule_hint_secret_memo">AI가 알면 안되는\n비밀번호, 개인정보 등은\n여기에 입력해 주세요!</string>
+    <!-- Figma에 없는 문구 -->
+    <string name="add_schedule_title_required">일정 제목을 입력해 주세요</string>
+    <string name="add_schedule_save_failed">일정을 저장하지 못했어요</string>
+    <string name="add_schedule_discard_message">작성 중인 내용이 사라져요. 그만둘까요?</string>
+    <string name="add_schedule_discard_yes">그만두기</string>
+    <string name="add_schedule_discard_no">계속 쓰기</string>
+
+    <!-- 사람 선택 sheet (select_people) -->
+    <string name="select_people_cancel">취소</string>
+    <string name="select_people_done">완료</string>
+    <string name="select_people_custom">직접 입력</string>
+    <string name="select_people_voice">음성 입력</string>
+    <string name="add_schedule_voice_confirm">입력</string>
+    <string name="schedule_edit_title">일정 수정</string>
+    <string name="schedule_edit_delete">일정 삭제</string>
+    <string name="schedule_edit_delete_msg">이 일정을 삭제할까요?\n삭제하면 되돌릴 수 없어요.</string>
+    <string name="schedule_edit_delete_yes">삭제하기</string>
+    <string name="schedule_edit_load_failed">일정을 불러오지 못했어요</string>
+    <string name="schedule_edit_delete_failed">일정을 삭제하지 못했어요</string>
+    <string name="title_login">로그인</string>
+
+    <!-- AI 채팅 (ai_chat). 글 크기는 values/dimens.xml 한 곳에 둠 -->
+    <!-- 저장한 성함이 있으면 named, 없으면 이름 없는 인사 -->
+    <string name="ai_chat_greeting">안녕하세요! 👋\n저는 기억 비서예요.\n저장된 사람들의 정보와 최근 소식,\n약속을 함께 찾아드릴게요.</string>
+    <string name="ai_chat_greeting_named">안녕하세요, %1$s님! 👋\n저는 기억 비서예요.\n저장된 사람들의 정보와 최근 소식,\n약속을 함께 찾아드릴게요.</string>
+    <string name="ai_chat_suggest_title">이런 걸 물어볼 수 있어요!</string>
+    <!-- 이름이 필요 없는 예시 -->
+    <string name="ai_chat_suggest_1">오늘 일정이 뭐였지?</string>
+    <string name="ai_chat_suggest_2">최근에 누구를 만났지?</string>
+    <string name="ai_chat_suggest_3">어제 뭐 했더라?</string>
+    <!-- 아래 네 개는 Figma에 없는 문구 -->
+    <string name="ai_chat_input_hint">궁금한 걸 물어보세요</string>
+    <string name="ai_chat_loading">생각하고 있어요…</string>
+    <string name="ai_chat_error">답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.</string>
+    <string name="ai_chat_error_network">인터넷이나 서버에 연결되지 않았어요. 연결을 확인하고 다시 물어봐 주세요.</string>
+    <string name="ai_chat_error_timeout">답이 너무 늦어지고 있어요. 잠시 뒤에 다시 물어봐 주세요.</string>
+    <string name="ai_chat_error_auth">앱이 서버에 들어갈 수 없어요. 앱을 만든 사람에게 알려 주세요.</string>
+    <string name="ai_chat_error_bad_request">질문이 너무 길거나 보낼 수 없는 내용이에요. 더 짧게 물어봐 주세요.</string>
+    <string name="ai_chat_error_server">AI가 지금 답을 만들지 못했어요. 잠시 뒤에 다시 물어봐 주세요.</string>
+    <string name="ai_chat_error_not_configured">AI 서버 주소가 설정되지 않았어요. 앱을 만든 사람에게 알려 주세요.</string>
+    <!-- 음성 입력. 제목/버튼 글은 Figma ai_chat_voice, "이렇게 들었어요"와 아래 안내 문구는 Figma에 없음 -->
+    <string name="ai_chat_voice_listening">듣는 중…</string>
+    <string name="ai_chat_voice_label">말씀을 듣고 있어요</string>
+    <string name="ai_chat_voice_heard">이렇게 들었어요</string>
+    <string name="ai_chat_voice_cancel">취소</string>
+    <string name="ai_chat_voice_again">다시</string>
+    <string name="ai_chat_voice_send">전송</string>
+    <string name="ai_chat_mic_rationale">말로 질문하려면 마이크를 쓸 수 있게 해 주세요. 말씀하신 소리는 이 앱에 저장하지 않아요.</string>
+    <string name="ai_chat_mic_rationale_continue">계속</string>
+    <string name="ai_chat_voice_unavailable">이 휴대폰에서는 음성 입력을 쓸 수 없어요. 글로 써 주세요.</string>
+    <string name="ai_chat_voice_denied">마이크를 쓸 수 없어요. 글로 물어봐 주세요.</string>
+    <string name="ai_chat_voice_not_heard">잘 못 들었어요. 다시 말씀하시거나 글로 써 주세요.</string>
+    <string name="ai_chat_voice_lang_unsupported">이 휴대폰은 한국어 음성 입력을 쓸 수 없어요. 글로 써 주세요.</string>
+    <string name="ai_chat_voice_lang_missing">한국어 음성 데이터가 아직 없어요. 글로 써 주세요.</string>
+    <string name="ai_chat_voice_error">음성 입력이 잘 안 돼요. 글로 써 주세요.</string>
+    <string name="ai_chat_tts_no_voice">한국어 음성이 없어요. 휴대폰 설정에서 음성 데이터를 설치해 주세요.</string>
+    <string name="ai_chat_tts_error">소리 읽기를 쓸 수 없어요.</string>
+    <string name="ai_chat_tts_install">음성 설치</string>
+    <string name="ai_chat_tts_install_fail">설치 화면을 열 수 없어요.</string>
+    <string name="cd_ai_chat_send">보내기</string>
+    <string name="cd_ai_chat_mic">말로 입력하기</string>
+    <string name="cd_ai_chat_speaker">소리로 듣기</string>
+    <string name="cd_ai_chat_speaker_stop">소리 멈추기</string>
+
+    <!-- 누구예요? 촬영 (scan) -->
+    <string name="cd_btn_back">뒤로 가기</string>
+    <string name="scan_btn_flash">조명</string>
+    <string name="scan_btn_shoot">촬영하기</string>
+    <string name="scan_btn_guide">촬영 안내</string>
+    <string name="scan_btn_gallery">사진에서 찾기</string>
+    <string name="cd_scan_btn_gallery">사진에서 찾기. 갤러리에서 사진을 골라요</string>
+    <string name="scan_guide_title">이렇게 찍어 주세요</string>
+    <string name="scan_guide_tips">•  밝은 곳에서 찍어요\n•  한 명만 나오게 해요\n•  얼굴을 정면으로 비춰요</string>
+    <string name="cd_scan_preview">카메라 미리보기</string>
+    <string name="cd_scan_flash_on">조명 켜짐</string>
+    <string name="cd_scan_flash_off">조명 꺼짐</string>
+    <string name="scan_flash_unavailable">이 기기에서는 조명을 켤 수 없어요</string>
+    <string name="scan_analyzing">확인하고 있어요…</string>
+    <string name="scan_capture_error">사진을 찍지 못했어요. 다시 시도해 주세요</string>
+    <!-- 카메라를 못 쓸 때 미리보기 자리에 보이는 안내 (Figma에 없는 디자인) -->
+    <string name="scan_camera_denied">카메라를 사용하려면 권한이 필요해요</string>
+    <string name="scan_camera_unavailable">카메라를 사용할 수 없어요</string>
+    <string name="btn_open_settings">설정 열기</string>
+
+    <!-- 누구예요? 결과 (scan_result) -->
+    <string name="scan_result_age_similarity">%1$d세 · 유사도 %2$d%%</string>
+    <string name="scan_result_similarity_only">유사도 %1$d%%</string>
+    <string name="cd_btn_sound">소리로 듣기</string>
+    <string name="cd_btn_sound_stop">소리 멈추기</string>
+    <!-- 결과 화면 일정 카드: 월 일 (요일) 오전/오후 시:분 · 제목 -->
+    <string name="scan_card_schedule">%1$d월 %2$d일 (%3$s) %4$s %5$d:%6$02d · %7$s</string>
+    <string name="scan_card_schedule_past">지난 %1$d월 %2$d일 (%3$s) %4$s %5$d:%6$02d · %7$s</string>
+    <string name="btn_memo_leave">메모 남기기</string>
+    <string name="btn_retake">다시 촬영하기</string>
+    <string name="btn_register_new">새로 등록하기</string>
+    <!-- 정보 카드 상태 (Figma에 없는 문구) -->
+    <string name="scan_card_loading">불러오는 중이에요…</string>
+    <string name="scan_card_error">정보를 불러오지 못했어요</string>
+    <!-- 다시 촬영/등록 안내 (원인마다 제목, 부제, 안내 카드). 안내 카드는 HTML이라 Html.fromHtml로 씀 -->
+    <string name="scan_warning_title">다시 촬영해 주세요!</string>
+    <string name="scan_warning_subtitle">인식이 되지 않습니다 :(</string>
+    <string name="scan_warning_sub_no_face">얼굴이 보이지 않아요 :(</string>
+    <string name="scan_warning_sub_multiple">한 명만 나오게 해 주세요 :(</string>
+    <string name="scan_warning_sub_unsure">누구인지 잘 모르겠어요 :(</string>
+    <string name="scan_warning_title_unregistered">등록되지 않은 분일 수 있어요</string>
+    <string name="scan_warning_sub_unregistered">새로 등록해 보시겠어요?</string>
+    <string name="scan_warning_title_nobody">먼저 가족을 등록해 주세요</string>
+    <string name="scan_warning_sub_nobody">등록된 분이 아직 없어요 :(</string>
+    <string name="scan_warning_title_unreadable">등록 정보를 읽을 수 없어요</string>
+    <string name="scan_warning_sub_unreadable">다시 등록이 필요해요 :(</string>
+    <string name="scan_warning_no_face"><![CDATA[<b>얼굴이 보이지 않아요</b><br>얼굴이 화면에 잘 보이게 다시 찍어주세요 :)<br><br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;밝은 곳에서 찍는다<br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;‘조명’ 버튼을 눌러 플래시를 킨다<br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;얼굴을 화면 가운데에 맞춘다]]></string>
+    <string name="scan_warning_multiple_faces"><![CDATA[<b>인물이 여러 명 나왔어요</b><br>한 명만 나오게 다시 찍어주세요 :)<br><br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;알아볼 분만 화면에 나오게 한다<br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;뒤에 다른 사람이 보이지 않게 한다]]></string>
+    <string name="scan_warning_too_dark"><![CDATA[<b>너무 어두워요</b><br>‘조명’ 버튼을 눌러 플래시를 켜고 다시 찍어주세요 :)]]></string>
+    <string name="scan_warning_too_small"><![CDATA[<b>얼굴이 너무 작아요</b><br>조금 더 가까이에서 다시 찍어주세요 :)]]></string>
+    <string name="scan_warning_unsure"><![CDATA[<b>누구인지 잘 모르겠어요</b><br>다시 찍어주세요 :)<br><br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;최대한 정면을 바라본다<br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;밝은 곳에서 찍는다<br>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;처음 보는 분이면 새로 등록해 주세요]]></string>
+    <string name="scan_warning_unregistered"><![CDATA[<b>등록되지 않은 분일 수 있어요</b><br>여러 번 비췄는데 알아보지 못했어요.<br>이 분을 처음 만났다면 새로 등록해 주세요 :)]]></string>
+    <string name="scan_warning_nobody"><![CDATA[<b>등록된 분이 없어요</b><br>가족이나 자주 만나는 분을 먼저 등록해 주세요.<br>얼굴이 정면으로 나온 사진이 4장 이상 있으면 돼요 :)]]></string>
+    <string name="scan_warning_unreadable"><![CDATA[<b>저장된 얼굴 정보를 읽을 수 없어요</b><br>이 분은 지금 알아볼 수 없어요. 새로 등록하기 전에, 기억 노트에서 그 분을 열어 ‘등록 삭제’를 먼저 눌러 주세요.<br><br>지운 뒤에 다시 등록하면 돼요 :)]]></string>
+    <string name="btn_open_unreadable">기억 노트 열기</string>
+    <string name="scan_unreadable_pick">누구의 기억 노트를 열까요?</string>
+    <string name="scan_result_person_gone">등록이 지워진 분이에요. 다시 촬영해 주세요</string>
+
+    <!-- 가족 등록 화면 (FamilyRegisterActivity) -->
+    <string name="register_title">등록하기</string>
+    <string name="register_cancel">취소</string>
+    <string name="register_save">저장</string>
+    <string name="register_btn_pick_photo">사진 등록하기</string>
+    <string name="register_btn_add_photo">사진 추가하기</string>
+    <string name="register_page_title_count">등록한 사진 %1$d장</string>
+    <string name="register_page_unchecked">확인이 안 된 사진이 있어요. 재등록해 주세요</string>
+    <string name="register_need_photos">사진을 4장 이상 넣어 주세요 (지금 %1$d장)</string>
+    <string name="register_need_name">이름을 적어 주세요</string>
+    <string name="register_need_relation">관계를 골라 주세요</string>
+    <string name="register_guide_title">이런 사진을 골라 주세요</string>
+    <string name="register_guide_message">얼굴이 정면으로 나온 사진\n밝은 곳에서 찍은 사진\n한 사람만 나온 사진\n4장 이상</string>
+    <string name="register_page_done">완료</string>
+    <string name="register_page_empty">아직 고른 사진이 없어요</string>
+    <string name="register_photo_title">%1$d번째 사진</string>
+    <string name="register_photo_done">✓ 완료</string>
+    <string name="register_photo_repick">재등록</string>
+    <string name="register_dialog_ok">확인</string>
+    <string name="register_relation_label">관계</string>
+    <string name="register_relation_select">선택하기</string>
+    <string name="register_relation_custom">직접 입력</string>
+    <string name="register_age_label">나이</string>
+    <string name="register_photo_busy">사진을 확인하고 있어요…</string>
+    <string name="register_reject_no_face">얼굴이 안 보여요</string>
+    <string name="register_reject_multiple">한 사람만 나오게 해 주세요</string>
+    <string name="register_reject_landmarks">눈, 코, 입이 다 안 보여요</string>
+    <string name="register_reject_error">사진을 읽지 못했어요</string>
+    <string name="register_reject_too_many">10장까지만 쓸 수 있어요</string>
+    <string name="register_photo_remove">삭제</string>
+    <string name="cd_register_photo_remove">이 사진 삭제</string>
+    <string name="cd_register_pick_photo">사진 고르기</string>
+    <string name="cd_register_person_photo">등록할 사람의 얼굴 사진</string>
+    <string name="register_section_basic">기본 정보</string>
+    <string name="register_name_label">이름</string>
+    <string name="register_name_hint">눌러서 입력하기</string>
+    <string name="register_name_taken">이미 \'%1$s\'님이 있어요. 호칭으로 구분해 주세요</string>
+    <string name="register_honorific_taken">이미 \'%1$s\'%2$s 있어요. 다르게 불러 주세요 (예: 첫째 손자, 서울 손자)</string>
+    <string name="register_age_invalid">나이는 1부터 120 사이 숫자로 적어 주세요</string>
+    <string name="register_section_memo">기억 노트</string>
+    <string name="register_ai_memo">AI 메모</string>
+    <string name="register_ai_memo_hint">함께하는 일정, 관심사, 기억해 두면 좋은 내용을 입력해 주세요. AI 비서에게 물어보면 찾아 줘요!</string>
+    <string name="register_secret_memo">비밀 메모</string>
+    <string name="register_secret_memo_hint">AI가 알면 안되는 비밀번호, 개인정보 등은 여기에 입력해 주세요!</string>
+    <string name="register_saved_note_failed">등록했지만 기억 노트는 저장하지 못했어요. 기억 노트 탭에서 다시 적어 주세요</string>
+    <string name="register_save_failed">저장하지 못했어요. 다시 시도해 주세요</string>
+    <string name="register_btn_delete">지우기</string>
+    <string name="person_delete_button">등록 삭제</string>
+    <string name="register_delete_msg">%1$s님의 얼굴 정보와 기억 노트 메모가 모두 지워져요. 되돌릴 수 없어요.</string>
+    <string name="register_delete_cancel">취소</string>
+    <string name="register_delete_failed">지우지 못했어요. 다시 시도해 주세요</string>
+    <string-array name="register_relation_options">
+        <item>딸</item>
+        <item>아들</item>
+        <item>며느리</item>
+        <item>사위</item>
+        <item>손자</item>
+        <item>손녀</item>
+        <item>친구</item>
+        <item>요양보호사</item>
+        <item>병원</item>
+    </string-array>
+    <string name="register_relation_voice">음성 입력</string>
+    <string name="register_relation_voice_confirm">입력</string>
+    <string name="result_unreadable">등록 정보를 읽을 수 없어요. 가족을 다시 등록해 주세요</string>
+    <string name="scan_result_age_only">%1$d세</string>
+    <!-- 보호자 연결 1단계 -->
+    <string name="onboarding_title">누가 쓰시나요?</string>
+    <string name="onboarding_elder">어르신이 쓸게요</string>
+    <string name="onboarding_guardian">보호자예요</string>
+    <string name="onboarding_help">처음 한 번은 가족이 옆에서 가입을 도와줘도 괜찮아요.</string>
+    <string name="onboarding_guardian_note">보호자는 가입 없이, 어르신이 알려 주는 QR이나 6자리 번호로 연결해요.</string>
+
+    <string name="sign_up_title">어르신 가입</string>
+    <string name="sign_up_guide">아이디와 비밀번호만 있으면 돼요.</string>
+    <string name="account_password_hint">비밀번호 (8자 이상)</string>
+    <string name="account_password_again_hint">비밀번호 한 번 더</string>
+    <string name="password_match_same">비밀번호가 같아요</string>
+    <string name="password_match_different">비밀번호가 달라요</string>
+    <string name="account_username_hint">아이디</string>
+    <string name="account_username_helper">영어 소문자와 숫자, 4~20자</string>
+    <string name="account_error_username">아이디는 영어 소문자와 숫자 4~20자예요.</string>
+    <string name="account_error_username_used">이미 쓰는 아이디예요. 다른 아이디를 써 주세요.</string>
+    <string name="sign_up_no_reset_warning">비밀번호를 잊으면 되찾을 수 없으니 주의해 주세요 :(</string>
+    <string name="relay_error_bad_username">이 아이디로는 가입할 수 없어요.</string>
+    <string name="btn_sign_up">가입하기</string>
+    <string name="sign_up_go_login">이미 가입했어요 (로그인)</string>
+    <string name="btn_login">로그인</string>
+    <string name="login_go_sign_up">처음이에요 (가입)</string>
+    <string name="login_error_empty">아이디와 비밀번호를 적어 주세요.</string>
+    <string name="login_error_wrong">아이디나 비밀번호가 맞지 않아요.</string>
+    <string name="login_error_guardian_account">이 계정은 보호자 계정이에요.</string>
+    <string name="account_error_password_short">비밀번호는 8자 이상이어야 해요.</string>
+    <string name="account_error_password_mismatch">비밀번호가 서로 달라요.</string>
+    <string name="account_error_weak">더 길고 어려운 비밀번호를 써 주세요.</string>
+    <string name="account_error_network">인터넷 연결을 확인해 주세요.</string>
+    <string name="account_error_too_many_requests">시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.</string>
+    <string name="account_error_signup_disabled">지금은 가입을 받을 수 없어요. 나중에 다시 해 주세요.</string>
+    <string name="account_error_signup_failed">가입하지 못했어요. 잠시 후 다시 해 주세요.</string>
+    <string name="account_error_role_retry">계정은 만들었어요. 서버에 연결하지 못했어요. 가입하기를 한 번 더 눌러 주세요.</string>
+
+    <string name="relay_error_url">서버 주소가 설정되지 않았어요.</string>
+    <string name="relay_error_login">다시 로그인해 주세요.</string>
+    <string name="relay_error_no_profile">먼저 어르신인지 보호자인지 정해 주세요.</string>
+    <string name="relay_error_wrong_role">이 계정으로는 할 수 없어요.</string>
+    <string name="relay_error_role_conflict">이미 다른 역할로 정해진 계정이에요.</string>
+    <string name="relay_error_not_configured">서버 설정이 아직 안 됐어요.</string>
+    <string name="relay_error_network">서버에 연결하지 못했어요. 인터넷을 확인해 주세요.</string>
+    <string name="relay_error_server">잠시 후 다시 시도해 주세요.</string>
+    <string name="link_error_code_format">6자리 숫자를 적어 주세요.</string>
+    <string name="link_error_code_wrong">번호가 맞지 않거나 시간이 지났어요.</string>
+    <string name="link_error_too_many">시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.</string>
+    <string name="link_error_no_link">연결된 분이 아니에요.</string>
+
+    <string name="my_info_guardian_invite">보호자 연결하기</string>
+    <string name="my_info_name_label">성함</string>
+    <string name="my_info_name_edit">고치기</string>
+    <string name="my_info_id_label">아이디</string>
+    <string name="my_info_no_account">계정 없이 사용 중</string>
+    <string name="my_info_create_account">계정 만들기</string>
+    <string name="my_info_logout">로그아웃</string>
+    <string name="my_info_logout_message">로그아웃할까요? 이 폰에 있는 메모와 얼굴 정보, 성함은 그대로 남아요.</string>
+    <string name="my_info_logout_yes">로그아웃</string>
+    <!-- 계정 없이 시작한 어르신이 보호자 연결을 누르면 -->
+    <string name="invite_needs_account_message">보호자 연결은 가입이 필요해요. 지금 가입해도 지금까지 적은 메모와 가족 정보는 그대로 있어요.</string>
+    <string name="invite_needs_account_signup">가입하기</string>
+    <string name="invite_needs_account_later">나중에</string>
+    <!-- 어르신 성함 입력 -->
+    <string name="elder_name_title">안녕하세요!</string>
+    <string name="elder_name_guide">성함을 적거나, 아래 마이크 버튼을 누르고 말씀해 주세요 :)</string>
+    <string name="elder_name_hint">성함</string>
+    <string name="elder_name_next">다음</string>
+    <string name="elder_name_voice_confirm">입력</string>
+    <string name="elder_name_error">성함을 1자부터 20자까지 적어 주세요.</string>
+    <string name="elder_name_edit_title">성함 고치기</string>
+    <string name="elder_name_edit_save">저장하기</string>
+    <string name="cd_elder_name_mic">말로 성함 입력하기</string>
+    <string name="sign_up_no_login">로그인 없이 시작하기</string>
+    <string name="sign_up_no_login_note">가입하지 않아도 쓸 수 있어요. 보호자 연결은 나중에 가입하면 할 수 있어요.</string>
+    <string name="guardian_home_row_named">%1$s 어르신 · %2$s 연결</string>
+    <string name="invite_title">보호자 연결하기</string>
+    <string name="invite_guide">보호자 폰에서 이 QR을 찍거나 아래 6자리 번호를 적게 해 주세요.</string>
+    <string name="invite_qr_description">보호자 연결 QR 코드</string>
+    <string name="invite_expires">%1$s까지 쓸 수 있고, 한 번 쓰면 없어져요.</string>
+    <string name="invite_loading">번호를 만들고 있어요</string>
+    <string name="invite_share">보호자에게 보내기</string>
+    <string name="invite_renew">새 번호 만들기</string>
+    <string name="invite_share_chooser">QR 보내기</string>
+    <string name="invite_share_text">누구예요 보호자 연결 번호: %1$s</string>
+    <string name="invite_qr_error">QR을 만들지 못했어요.</string>
+    <string name="invite_linked_title">연결된 보호자</string>
+    <string name="invite_linked_empty">아직 연결된 보호자가 없어요.</string>
+    <string name="invite_linked_row">보호자 · %1$s 연결</string>
+    <string name="btn_unlink">연결 끊기</string>
+    <string name="unlink_confirm">연결을 끊을까요?</string>
+
+    <string name="guardian_link_title">어르신과 연결하기</string>
+    <string name="guardian_link_guide">어르신 폰의 [보호자 연결하기] 화면에 있는 QR이나 6자리 번호가 필요해요.</string>
+    <string name="btn_scan_qr">카메라로 QR 찍기</string>
+    <string name="btn_pick_qr">받은 QR 사진 불러오기</string>
+    <string name="guardian_link_code_hint">6자리 번호</string>
+    <string name="btn_link_code">번호로 연결하기</string>
+    <string name="guardian_link_done">연결됐어요!</string>
+    <string name="guardian_link_qr_none">QR을 찾지 못했어요. 다른 사진을 골라 보세요.</string>
+    <string name="guardian_link_qr_wrong">누구예요 연결 QR이 아니에요.</string>
+    <string name="guardian_link_photo_error">사진을 열지 못했어요.</string>
+
+    <string name="qr_scan_guide">어르신 폰의 QR을 화면 가운데에 맞춰 주세요.</string>
+    <string name="qr_scan_permission">QR을 찍으려면 카메라를 쓸 수 있게 해 주세요.</string>
+    <string name="qr_scan_open_settings">설정 열기</string>
+    <string name="qr_scan_no_camera">이 기기에서는 카메라를 쓸 수 없어요.</string>
+    <string name="btn_back">뒤로</string>
+
+    <string name="guardian_home_title">연결된 어르신</string>
+    <string name="guardian_home_empty">아직 연결된 어르신이 없어요.</string>
+    <string name="guardian_home_row">어르신 · %1$s 연결</string>
+    <string name="guardian_home_add">다른 어르신 연결하기</string>
+    <string name="cd_btn_back_to_role">역할 고르는 화면으로 돌아가기</string>
+    <string name="role_switch_confirm_message">이 폰을 어르신용으로 바꾸면 보호자 연결을 잃어요. 계속할까요?</string>
+    <string name="role_switch_continue">계속하기</string>
+    <!-- 보호자 동기화 오류 (2단계) -->
+    <string name="guardian_error_no_person">어르신 폰에 등록되지 않은 분이에요.</string>
+    <string name="guardian_error_no_record">이미 없어진 항목이에요.</string>
+    <string name="guardian_error_rejected">보낼 수 없는 내용이에요. 다시 확인해 주세요.</string>
+    <string name="guardian_error_inbox_full">어르신 폰이 아직 받지 않은 변경이 너무 많아요.</string>
+    <!-- 보호자: 어르신의 메모와 일정 보기/고치기 (2단계) -->
+    <string name="guardian_home_note">연결된 어르신을 눌러서 어르신 폰이 올린 메모와 일정을 보고 고칠 수 있어요.</string>
+    <string name="guardian_elder_title">어르신 기록</string>
+    <string name="guardian_elder_note">어르신 폰이 올린 내용이에요. 여기서 고친 것은 어르신이 앱을 열 때 어르신 폰에 반영돼요.</string>
+    <string name="guardian_elder_not_uploaded">어르신 폰이 아직 올리지 않았어요. 어르신이 앱을 열면 보여요.</string>
+    <string name="guardian_elder_no_people">어르신 폰에 등록된 분이 없어요.</string>
+    <string name="guardian_elder_schedules">일정 보기</string>
+    <string name="guardian_memo_none">아직 메모가 없어요</string>
+    <string name="guardian_memo_empty">메모 내용을 적어 주세요</string>
+    <string name="guardian_error_honorific_taken">이미 같은 호칭이 있어요. 다르게 적어 주세요.</string>
+    <string name="guardian_person_edit_button">이름·호칭 고치기</string>
+    <string name="guardian_person_edit_title">이름과 호칭 고치기</string>
+    <string name="guardian_person_relation_hint">호칭 (예: 딸, 둘째 손자)</string>
+    <string name="guardian_person_name_hint">이름</string>
+    <string name="guardian_person_edit_save">고치기</string>
+    <string name="guardian_person_edit_note">어르신 폰이 앱을 열 때 반영돼요.</string>
+    <string name="guardian_person_delete_button">이 분 지우기</string>
+    <string name="guardian_person_delete_confirm">%1$s을(를) 지울까요? 지우라는 요청이 어르신 폰으로 가고, 어르신이 앱을 열면 이 분의 메모와 얼굴 정보가 지워져요. 되돌릴 수 없어요.</string>
+    <string name="guardian_saved">보냈어요. 어르신이 앱을 열면 폰에 반영돼요</string>
+    <string name="guardian_deleted">지우라고 보냈어요. 어르신이 앱을 열면 폰에서 지워져요</string>
+    <string name="guardian_delete_memo_confirm">이 메모를 지울까요? 지우라는 요청이 어르신 폰으로 가고, 어르신이 앱을 열면 지워져요.</string>
+    <string name="guardian_delete_schedule_confirm">이 일정을 지울까요? 지우라는 요청이 어르신 폰으로 가고, 어르신이 앱을 열면 지워져요.</string>
+    <string name="guardian_schedule_title">일정</string>
+    <string name="guardian_schedule_add">+ 일정 추가</string>
+    <string name="guardian_schedule_to_list">목록으로 보기</string>
+    <string name="guardian_schedule_to_calendar">달력으로 보기</string>
+    <string name="guardian_schedule_date_header">%1$d월 %2$d일 (%3$s)</string>
+    <string name="guardian_schedule_meta">%1$s · %2$s</string>
+    <string name="guardian_schedule_no_upcoming">다가오는 일정이 없어요.</string>
+    <string name="guardian_schedule_empty">등록된 일정이 없어요.</string>
+    <string name="guardian_schedule_edit_title">일정 수정</string>
+    <string name="guardian_schedule_new_title">새 일정</string>
+    <string name="guardian_schedule_person_label">함께하는 사람</string>
+    <string name="guardian_schedule_person_pick">눌러서 사람 고르기</string>
+    <string name="guardian_schedule_person_free">직접 쓰기</string>
+    <string name="guardian_schedule_person_free_hint">이름이나 관계를 직접 써요</string>
+    <string name="guardian_schedule_date_time">%1$d년 %2$d월 %3$d일</string>
+    <string name="guardian_schedule_clock">%1$02d:%2$02d</string>
+    <!-- 첫 실행 사용법 튜토리얼 (TutorialActivity). 버튼과 결과 문구는 실제 화면의 문구를 그대로 씀 -->
+    <string name="tut_cd_logo">누구예요 로고</string>
+    <string name="tut_choice_title">사용법을 알려 드릴게요</string>
+    <string name="tut_btn_start">시작하기</string>
+    <string name="tut_home_press">‘누구인지 확인하기’\u2060를 눌러 보세요</string>
+    <string name="tut_ai_press">‘AI비서에게 물어보기’\u2060를 눌러 보세요</string>
+    <string name="tut_cd_example">예시 화면</string>
+    <string name="tut_cd_scan_photo">촬영 예시 사진</string>
+    <string name="tut_scan_bubble">카메라로 찍으면 누구인지 알려 드려요</string>
+    <string name="tut_scan_press">‘촬영하기’\u2060를 눌러 보세요</string>
+    <string name="tut_cd_result_photo">예시 사진</string>
+    <string name="tut_result_bubble">이름을 알려 드려요. 스피커를 누르면 읽어 드려요</string>
+    <string name="tut_sample_name">딸 이지은</string>
+    <string name="tut_sample_schedule_title">점심 약속</string>
+    <string name="tut_sample_memo">요즘 육아와 일 때문에 바쁘지만 다음 주에 또 올 거예요 :)</string>
+    <string name="tut_btn_prev">이전</string>
+    <string name="tut_btn_next">다음</string>
+    <string name="tut_btn_skip">건너뛰기</string>
+    <string name="tut_btn_home">홈으로 가기</string>
+    <string name="tut_cd_skip">사용법 건너뛰기</string>
+    <string name="tut_cd_mic">마이크 버튼</string>
+    <string name="tut_memo_title">메모를 남겨요</string>
+    <string name="tut_memo_body">알아본 분께 메모를 남길 수 있어요</string>
+    <string name="tut_schedule_title">오늘의 일정</string>
+    <string name="tut_schedule_body">오늘 할 일은 홈에서 볼 수 있어요</string>
+    <string name="tut_ai_title">궁금한 걸 물어보세요</string>
+    <string name="tut_ai_sample_question">토요일에 누가 오기로 했어요?</string>
+    <string name="tut_ai_sample_answer">토요일 오후 2시에 딸 이지은과 점심 약속이 있어요.</string>
+    <string name="tut_ai_label_mic">말로 묻기</string>
+    <string name="tut_ai_label_speaker">소리로 듣기</string>
+    <string name="tut_done_title">이제 시작해요!</string>
+    <string name="tut_register">먼저 ‘기억 노트’\u2060에서 가족을 등록해 주세요</string>
+    <string name="tut_small_again">사용법은 내 정보에서 다시 볼 수 있어요</string>
+    <string name="my_info_tutorial_replay">사용법 다시 보기</string>
+    <string name="home_large_text">큰글씨 모드</string>
+    <string name="home_large_text_on">켜짐</string>
+    <string name="home_large_text_off">꺼짐</string>
+</resources>

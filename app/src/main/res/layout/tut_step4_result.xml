@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4. 결과 화면 안내 (설명 화면). 실제 결과 화면(activity_scan_result.xml의 complete)과 같은 모양, 크기, 색을 씀.
+     예시 그림이라 아무것도 안 눌리고 앞으로 가는 길은 아래의 다음 버튼 하나뿐임 (눌리는 것처럼 보이는 버튼은 TalkBack에서 숨김).
+     예시 데이터는 실제 저장소와 무관함. 뒤로 가기 화살표는 아래 이전 버튼과 겹쳐서 뺌.
+     안내 글은 사진 아래쪽 위에 겹치고, 글자가 크면(TutorialActivity가 정함) 사진 바로 아래로 내려감 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_top_bar"
+            android:paddingBottom="23dp">
+
+            <ImageView
+                android:layout_width="163dp"
+                android:layout_height="41dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="11dp"
+                android:contentDescription="@string/tut_cd_logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_logo" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="218dp"
+                android:layout_marginStart="27dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="27dp"
+                android:background="@drawable/bg_image_box"
+                android:clipToOutline="true"
+                android:contentDescription="@string/tut_cd_result_photo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_tut_jieun" />
+
+            <LinearLayout
+                android:id="@+id/tutResultOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="39dp"
+                android:layout_marginEnd="39dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_tut_overlay"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    style="@style/TutText.Overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tut_result_bubble"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/tutResultBelow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="27dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="27dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/TutText.Center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tut_result_bubble" />
+        </LinearLayout>
+
+        <!-- 실제 화면과 같은 자리와 크기이지만 큰 글자에서 이름과 나이 줄이 겹치거나 잘리지 않게 세로로 쌓음 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="37dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="32dp"
+            android:minHeight="82dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="-0.01"
+                    android:maxLines="1"
+                    android:minHeight="58dp"
+                    android:text="@string/tut_sample_name"
+                    android:textColor="@color/text"
+                    android:textSize="33sp"
+                    app:fontFamily="@font/nanum_square_round_extrabold" />
+
+                <TextView
+                    android:id="@+id/tutResultAgeSimilarity"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="-0.01"
+                    android:minHeight="29dp"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    app:fontFamily="@font/nanum_square_round_regular" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="9dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sound_speaker" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="21dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_card_shadow_r29"
+            android:gravity="center_vertical"
+            android:minHeight="87dp"
+            android:orientation="horizontal"
+            android:paddingStart="19.78dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="35dp"
+            android:paddingBottom="18dp">
+
+            <FrameLayout
+                android:layout_width="49.94dp"
+                android:layout_height="49.94dp"
+                android:background="@drawable/bg_tile_pink">
+
+                <ImageView
+                    android:layout_width="33.29dp"
+                    android:layout_height="33.29dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/main_pink" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tutResultSchedule"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="17.28dp"
+                android:layout_weight="1"
+                android:breakStrategy="balanced"
+                android:ellipsize="end"
+                android:letterSpacing="-0.01"
+                android:lineBreakWordStyle="phrase"
+                android:maxLines="2"
+                tools:targetApi="33"
+                android:textColor="@color/text"
+                android:textSize="18sp"
+                app:fontFamily="@font/nanum_square_round_bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_card_shadow_r29"
+            android:gravity="center_vertical"
+            android:minHeight="87dp"
+            android:orientation="horizontal"
+            android:paddingStart="19.78dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="35dp"
+            android:paddingBottom="18dp">
+
+            <FrameLayout
+                android:layout_width="49.94dp"
+                android:layout_height="49.94dp"
+                android:background="@drawable/bg_tile_mint">
+
+                <ImageView
+                    android:layout_width="30.36dp"
+                    android:layout_height="30.36dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:scaleX="-1"
+                    android:src="@drawable/ic_chat"
+                    app:tint="@color/main_mint" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="17.28dp"
+                android:layout_weight="1"
+                android:breakStrategy="balanced"
+                android:ellipsize="end"
+                android:letterSpacing="-0.01"
+                android:lineBreakWordStyle="phrase"
+                android:maxLines="2"
+                tools:targetApi="33"
+                android:text="@string/tut_sample_memo"
+                android:textColor="@color/text"
+                android:textSize="18sp"
+                app:fontFamily="@font/nanum_square_round_bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_btn_mint_gradient"
+            android:gravity="center"
+            android:importantForAccessibility="noHideDescendants"
+            android:minHeight="57dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_notebook"
+                app:tint="@color/card_background" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:letterSpacing="-0.01"
+                android:text="@string/btn_memo_leave"
+                android:textColor="@color/card_background"
+                android:textSize="20sp"
+                app:fontFamily="@font/nanum_square_round_bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_btn_pink_gradient"
+            android:gravity="center"
+            android:importantForAccessibility="noHideDescendants"
+            android:minHeight="57dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_retake" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:letterSpacing="-0.01"
+                android:minWidth="139dp"
+                android:text="@string/btn_retake"
+                android:textColor="@color/card_background"
+                android:textSize="20sp"
+                app:fontFamily="@font/nanum_square_round_bold" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_detail 날짜 줄: 14sp Bold #163238, x24, 높이 20. 위 간격(12, 첫 줄은 15)은 코드에서 정함 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="20dp"
+    android:layout_marginStart="24dp"
+    android:layout_marginTop="12dp"
+    android:fontFamily="@font/nanum_square_round_bold"
+    android:gravity="center_vertical"
+    android:includeFontPadding="false"
+    android:letterSpacing="-0.01"
+    android:textColor="@color/text"
+    android:textSize="14sp" />

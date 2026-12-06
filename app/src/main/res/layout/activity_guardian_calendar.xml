@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 보호자 일정 달력. 어르신 달력 layout(fragment_calendar)을 그대로 가져다 쓰고
+     위 제목 줄만 이 화면 것으로 바꿈 (GuardianCalendarActivity가 어르신 쪽 제목 줄을 숨김) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:includeFontPadding="false"
+            android:text="@string/guardian_schedule_title"
+            android:textColor="@color/text"
+            android:textSize="27sp" />
+
+        <TextView
+            android:id="@+id/btn_toggle_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="11dp"
+            android:background="@drawable/bg_guardian_pill"
+            android:fontFamily="@font/nanum_square_round_bold"
+            android:gravity="center"
+            android:minHeight="41dp"
+            android:paddingStart="18dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="8dp"
+            android:text="@string/guardian_schedule_to_list"
+            android:textColor="@color/gray"
+            android:textSize="14sp" />
+    </FrameLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+
+    <include
+        layout="@layout/fragment_calendar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

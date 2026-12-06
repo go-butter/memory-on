@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_detail (109:236). y는 상태바 45를 뺀 값 (상태바는 root padding으로 처리).
+     사진 x21 y67 347x194, 이름 글자 위 y280, "지난 메모" 가운데 y374, 첫 날짜 가운데 y409,
+     날짜 줄과 메모 pill 간격 76, "+ 메모 추가" pill y633 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- top: Figma y 48 -> 3, 높이 50 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/memo_list_title"
+            android:textColor="@color/text"
+            android:textSize="27sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/img_photo"
+                android:layout_width="347dp"
+                android:layout_height="194dp"
+                android:layout_marginStart="21dp"
+                android:layout_marginTop="14dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Memory_on.BigPhoto" />
+
+            <TextView
+                android:id="@+id/text_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="21dp"
+                android:layout_marginTop="19dp"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:textColor="@color/text"
+                android:textSize="27sp" />
+
+            <!-- "통합 메모" card: Figma에 없는 디자인. 이름과 "지난 메모" 줄 사이, 메모 pill과 같은 폭.
+                 압정 아이콘 + "통합 메모" Bold 16 + chevron. 전체 보기 모드에서는 숨김 -->
+            <LinearLayout
+                android:id="@+id/card_person_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="21dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="17dp"
+                android:background="@drawable/bg_person_note_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="41dp"
+                android:orientation="horizontal"
+                android:paddingStart="13dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="15dp"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_note_pin" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/person_note_title"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:layout_width="7dp"
+                    android:layout_height="12dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_next"
+                    app:tint="@color/dark_mint" />
+            </LinearLayout>
+
+            <!-- "지난 메모" 줄: 글자 가운데는 Figma y374 (이름 아래 61). 누르는 줄이 48dp라 줄 높이를 48로 하고
+                 위 여백을 14 줄임: 통합 메모 card가 있으면 card 아래 6, 전체 보기 모드(card 숨김)는 코드에서 47로 바꿈 -->
+            <LinearLayout
+                android:id="@+id/row_past"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="22dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/memo_detail_past"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+
+                <!-- 전체 보기: 글자와 chevron이 한 줄로 눌림 (48dp 이상). 같은 화면을 전체 보기 모드로 엶.
+                     전체 보기 모드와 메모가 3개 이하일 때는 숨김 -->
+                <LinearLayout
+                    android:id="@+id/btn_view_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/memo_detail_view_all"
+                        android:textColor="@color/dark_mint"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:layout_width="7dp"
+                        android:layout_height="12dp"
+                        android:layout_marginStart="5dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_next"
+                        app:tint="@color/dark_mint" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 날짜 줄 + 메모 pill (코드에서 item_memo_date, item_memo_entry로 채움) -->
+            <LinearLayout
+                android:id="@+id/list_memos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Figma: 마지막 pill 아래 16, 350x57 (x20) -->
+            <TextView
+                android:id="@+id/btn_add_memo"
+                android:layout_width="match_parent"
+                android:layout_height="57dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_btn_memo_add"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/memo_detail_add"
+                android:textColor="@color/dark_pink"
+                android:textSize="20sp" />
+
+            <!-- 보호자 화면에서만 보임 (GuardianPersonActivity): 이름과 호칭 고치기 -->
+            <TextView
+                android:id="@+id/btn_edit_person"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_register_btn_gray"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minHeight="56dp"
+                android:text="@string/guardian_person_edit_button"
+                android:textColor="@color/sub_text"
+                android:textSize="18sp"
+                android:visibility="gone" />
+
+            <!-- 등록 삭제: 회색 버튼. 실제 등록한 사람의 보통 화면에서만 보임 (MemoDetailActivity) -->
+            <TextView
+                android:id="@+id/btn_delete_person"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_register_btn_gray"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minHeight="56dp"
+                android:text="@string/person_delete_button"
+                android:textColor="@color/sub_text"
+                android:textSize="18sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

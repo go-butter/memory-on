@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 기억 노트 "등록된 사람" card (Figma card: 365x241, radius 25, offset 0, blur 4, rgb(175,175,175) alpha 0.34).
+     그림자 4dp를 포함한 box. bg_member_shadow_tile과 같은 색/alpha(shadow_tile_*)이고 radius만 25 기준.
+     바깥 겹부터 radius 29, 28, 27, 26, 본체 25. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_tile_1" />
+            <corners android:radius="29dp" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_tile_2" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_tile_3" />
+            <corners android:radius="27dp" />
+        </shape>
+    </item>
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_tile_4" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_background" />
+            <corners android:radius="25dp" />
+        </shape>
+    </item>
+</layer-list>

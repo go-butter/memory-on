@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma togle_on_example_icon: 41.67x25 알약. 켜짐은 main_mint (Figma 분홍 #FE6644 대신 민트로 바꿈). 꺼짐 색은 Figma에 없어서 midlight_gray로 정한 값 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/main_mint" />
+            <corners android:radius="12.5dp" />
+            <size
+                android:width="41.67dp"
+                android:height="25dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/midlight_gray" />
+            <corners android:radius="12.5dp" />
+            <size
+                android:width="41.67dp"
+                android:height="25dp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 얼굴 썸네일이 없거나 못 풀 때 보이는 기본 사람 아이콘 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#EFEFEF"
+        android:pathData="M0,0h96v96h-96z" />
+    <path
+        android:fillColor="#C7C7C7"
+        android:pathData="M48,22m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+    <path
+        android:fillColor="#C7C7C7"
+        android:pathData="M20,86C20,66 32,54 48,54C64,54 76,66 76,86Z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma chat_input_bg (64:1608): 흰색 바. 위쪽 그림자는 bg_chat_input_shadow가 맡음 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/white" />
+</shape>

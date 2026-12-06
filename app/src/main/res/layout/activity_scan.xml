@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- 카메라 미리보기. marginTop은 Activity에서 채움 (상태바 + 53).
+         아래 227 = 패널 238 - 겹침 11 (Figma 미리보기 519는 패널 위로 11 들어감).
+         위 top bar/아래 패널의 둥근 모서리가 위에 겹치므로 TextureView(compatible)를 씀 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="227dp"
+        android:background="@color/light_gray"
+        android:contentDescription="@string/cd_scan_preview"
+        app:implementationMode="compatible"
+        app:scaleType="fillCenter" />
+
+    <!-- 카메라를 못 쓸 때 미리보기 자리에 보임. Figma에 없는 디자인 -->
+    <LinearLayout
+        android:id="@+id/layout_camera_unavailable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="227dp"
+        android:background="@color/light_gray"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/txt_camera_unavailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="-0.01"
+            android:textColor="@color/sub_text"
+            android:textSize="18sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+
+        <TextView
+            android:id="@+id/btn_open_settings"
+            android:layout_width="200dp"
+            android:layout_height="57dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_btn_mint_gradient"
+            android:gravity="center"
+            android:letterSpacing="-0.01"
+            android:text="@string/btn_open_settings"
+            android:textColor="@color/card_background"
+            android:textSize="20sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+    </LinearLayout>
+
+    <!-- 촬영한 사진을 분석하는 동안 미리보기 자리에 보임. Figma에 없는 디자인 -->
+    <LinearLayout
+        android:id="@+id/layout_analyzing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="227dp"
+        android:background="@color/light_gray"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true" />
+
+        <TextView
+            android:id="@+id/txt_analyzing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:letterSpacing="-0.01"
+            android:text="@string/scan_analyzing"
+            android:textColor="@color/sub_text"
+            android:textSize="18sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+    </LinearLayout>
+
+    <!-- 아래 패널 (Figma y606, 높이 238는 minHeight라 큰 글자에서 늘어남. 미리보기 아래 여백은 Activity가 패널 높이로 맞춤). 버튼 열 3개: 중심 x 75 / 195 / 315 -->
+    <FrameLayout
+        android:id="@+id/bottom_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_panel"
+        android:minHeight="238dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="120dp"
+                android:layout_marginTop="47dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/btn_flash"
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:contentDescription="@string/scan_btn_flash"
+                    android:src="@drawable/ic_flash" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="26dp"
+                    android:layout_marginTop="9dp"
+                    android:gravity="center"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/scan_btn_flash"
+                    android:textColor="@color/sub_text"
+                    android:textSize="18sp"
+                    app:fontFamily="@font/nanum_square_round_bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="120dp"
+                android:layout_marginTop="38dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <!-- 촬영 버튼 81dp. 카메라 아이콘 42x41은 원 안 (19, 20) -->
+                <FrameLayout
+                    android:id="@+id/btn_shoot"
+                    android:layout_width="81dp"
+                    android:layout_height="81dp"
+                    android:background="@drawable/bg_shutter"
+                    android:contentDescription="@string/scan_btn_shoot">
+
+                    <ImageView
+                        android:layout_width="42dp"
+                        android:layout_height="41dp"
+                        android:layout_marginStart="19dp"
+                        android:layout_marginTop="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_camera" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="26dp"
+                    android:layout_marginTop="11dp"
+                    android:gravity="center"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/scan_btn_shoot"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    app:fontFamily="@font/nanum_square_round_bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="120dp"
+                android:layout_marginTop="47dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/btn_guide"
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:contentDescription="@string/scan_btn_guide"
+                    android:src="@drawable/ic_info" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="26dp"
+                    android:layout_marginTop="9dp"
+                    android:gravity="center"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/scan_btn_guide"
+                    android:textColor="@color/sub_text"
+                    android:textSize="18sp"
+                    app:fontFamily="@font/nanum_square_round_bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 사진에서 찾기: 촬영하기보다 작게, 갤러리에서 고른 사진도 같은 인식 흐름을 탐. 높이는 minHeight라 큰 글자에서 늘어남 -->
+        <TextView
+            android:id="@+id/btn_gallery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_register_btn_pick"
+            android:clickable="true"
+            android:contentDescription="@string/cd_scan_btn_gallery"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/scan_btn_gallery"
+            android:textColor="@color/dark_mint"
+            android:textSize="18sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <include layout="@layout/layout_scan_top_bar" />
+
+</FrameLayout>

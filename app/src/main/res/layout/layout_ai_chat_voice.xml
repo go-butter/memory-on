@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma ai_chat_voice (65:2092). 채팅 위를 덮는 전체 화면 (activity_ai_chat.xml에서 include).
+     y는 상태바 45를 뺀 값 (상태바는 root padding으로 처리). 글이 커질 때를 위해 ScrollView 안에 둠.
+     배경은 Figma 흰색 대신 다른 화면과 같은 @color/background (채팅 화면과 같은 차이).
+     뒤의 채팅이 눌리지 않게 clickable. 글 크기는 values/dimens.xml 한 곳 (voice_text_*).
+     Figma와 다른 것: 다 들은 뒤의 제목("이렇게 들었어요")과 전송을 못 누를 때 흐리게는 Figma에 없는 디자인,
+     글 칸 뒤의 커서(|)는 안 만듦 (읽기만 하는 칸) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_overlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- 제목: Figma 글 가운데 y93.5 -> 48.5 -->
+            <TextView
+                android:id="@+id/text_voice_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/ai_chat_voice_listening"
+                android:textColor="@color/text"
+                android:textSize="@dimen/voice_text_title" />
+
+            <!-- voice_ing: 원 233 (위 y156 -> 111), 마이크 110은 가운데. 마이크는 채팅 입력줄과 같은 ic_mic (같은 Figma 글리프) -->
+            <FrameLayout
+                android:layout_width="233dp"
+                android:layout_height="233dp"
+                android:layout_marginTop="47dp"
+                android:importantForAccessibility="no">
+
+                <ImageView
+                    android:layout_width="233dp"
+                    android:layout_height="233dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/bg_voice_rings" />
+
+                <ImageView
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mic" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/text_voice_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/ai_chat_voice_label"
+                android:textColor="@color/text"
+                android:textSize="@dimen/voice_text_label" />
+
+            <!-- voice_recog: 323x172 (글이 길면 늘어남), 글은 242폭 가운데 -->
+            <TextView
+                android:id="@+id/text_voice_recog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="34dp"
+                android:layout_marginTop="52dp"
+                android:layout_marginEnd="33dp"
+                android:background="@drawable/bg_voice_box"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:minHeight="172dp"
+                android:paddingStart="40dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="40dp"
+                android:paddingBottom="20dp"
+                android:textColor="@color/gray"
+                android:textSize="@dimen/voice_text_recog" />
+
+            <!-- voice_menu: 버튼 셋 103x62, 사이 7 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="33dp"
+                android:layout_marginTop="21dp"
+                android:layout_marginEnd="34dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_voice_cancel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_voice_cancel"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:minHeight="62dp"
+                    android:text="@string/ai_chat_voice_cancel"
+                    android:textColor="@color/gray"
+                    android:textSize="@dimen/voice_text_button" />
+
+                <TextView
+                    android:id="@+id/btn_voice_again"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_voice_again"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:minHeight="62dp"
+                    android:text="@string/ai_chat_voice_again"
+                    android:textColor="@color/main_pink"
+                    android:textSize="@dimen/voice_text_button" />
+
+                <TextView
+                    android:id="@+id/btn_voice_send"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_voice_send"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:minHeight="62dp"
+                    android:text="@string/ai_chat_voice_send"
+                    android:textColor="@color/dark_pink"
+                    android:textSize="@dimen/voice_text_button" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

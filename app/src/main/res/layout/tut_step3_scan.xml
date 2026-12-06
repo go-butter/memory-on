@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3. 촬영 화면 안내. 실제 카메라 대신 예시 사진. 아래 버튼 글은 촬영 화면의 것을 그대로 씀.
+     이 화면은 아래 공통 줄에 다음 버튼이 없어서 "촬영하기를 누르세요" 안내를 스크롤 밖 위쪽에 고정해 둠 (배경 없는 굵은 글씨) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tut_bg"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/tutScanTop"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_tut_top">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_centerInParent="true"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/tut_cd_logo"
+            android:src="@drawable/img_logo" />
+    </RelativeLayout>
+
+    <!-- 사진이 남는 높이를 채움 (처음 구현처럼). 설명은 사진 아래쪽 위에 겹치고, 글자가 크면(TutorialActivity가 정함) 사진 바로 아래로 내려감 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="8dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="260dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_image_box"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/tut_cd_scan_photo"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_tut_camera" />
+
+                <TextView
+                    android:id="@+id/tutScanOverlay"
+                    style="@style/TutText.Overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_tut_overlay"
+                    android:padding="12dp"
+                    android:text="@string/tut_scan_bubble"
+                    android:textSize="16sp" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tutScanBelow"
+                style="@style/TutText.Center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/tut_scan_bubble"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/tutScanPress"
+        style="@style/TutText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:text="@string/tut_scan_press"
+        android:textColor="@color/tut_text"
+        android:textSize="22sp" />
+
+    <LinearLayout
+        android:id="@+id/tutScanBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tut_bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center"
+        android:minHeight="170dp"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:alpha="0.4"
+            android:gravity="center_horizontal"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_tut_circle_pinksoft"
+                    android:contentDescription="@string/scan_btn_flash"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_flash" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/TutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/scan_btn_flash"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/tutRingScan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tut_pulse_ring_oval"
+                android:padding="8dp">
+
+                <ImageView
+                    android:id="@+id/btnTutShoot"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_tut_circle_mint"
+                    android:clickable="true"
+                    android:contentDescription="@string/scan_btn_shoot"
+                    android:focusable="true"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_camera" />
+
+            </FrameLayout>
+
+            <TextView
+                style="@style/TutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/scan_btn_shoot"
+                android:textColor="@color/tut_text"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:alpha="0.4"
+            android:gravity="center_horizontal"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_tut_circle_gray"
+                    android:contentDescription="@string/scan_btn_guide"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_info" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/TutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/scan_btn_guide"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

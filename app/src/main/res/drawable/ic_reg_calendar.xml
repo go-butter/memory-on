@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma calendar_icon.svg (calendar_icon 144:1256) 에서 받은 SVG를 그대로 옮김 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="22.9263dp"
+    android:height="24dp"
+    android:viewportWidth="22.9263"
+    android:viewportHeight="24">
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M6.36842 2.4H16.5579V0H19.1053V2.4H20.3789C21.0546 2.4 21.7025 2.65286 22.1802 3.10294C22.6579 3.55303 22.9263 4.16348 22.9263 4.8V21.6C22.9263 22.2365 22.6579 22.847 22.1802 23.2971C21.7025 23.7471 21.0546 24 20.3789 24H2.54737C1.87176 24 1.22383 23.7471 0.746107 23.2971C0.268383 22.847 0 22.2365 0 21.6V4.8C0 4.16348 0.268383 3.55303 0.746107 3.10294C1.22383 2.65286 1.87176 2.4 2.54737 2.4H3.82105V0H6.36842V2.4ZM2.54737 7.2V21.6H20.3789V7.2H2.54737ZM5.09474 10.8H7.64211V13.2H5.09474V10.8ZM10.1895 10.8H12.7368V13.2H10.1895V10.8ZM15.2842 10.8H17.8316V13.2H15.2842V10.8ZM15.2842 15.6H17.8316V18H15.2842V15.6ZM10.1895 15.6H12.7368V18H10.1895V15.6ZM5.09474 15.6H7.64211V18H5.09474V15.6Z"
+        android:fillColor="#848484" />
+</vector>

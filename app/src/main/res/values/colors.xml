@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 배경과 카드 색 -->
+    <color name="background">#FDFBF7</color>
+    <!-- 카드 배경 -->
+    <color name="card_background">#FFFEFD</color>
+    <color name="card_bottom">#FAF8F3</color>
+
+    <!-- 그림자 색 (검정을 alpha로 겹쳐 Figma blur 근사, 계산은 drawable 주석 참고) -->
+    <color name="shadow_card_1">#08000000</color>
+    <color name="shadow_card_2">#05000000</color>
+    <color name="shadow_card_3">#03000000</color>
+    <color name="shadow_card_4">#02000000</color>
+    <color name="shadow_edge_1">#0C000000</color>
+    <color name="shadow_edge_2">#08000000</color>
+    <color name="shadow_edge_3">#04000000</color>
+    <color name="shadow_edge_4">#03000000</color>
+
+    <!-- 일정 추가 입력 card 그림자 (Figma blur 7, black 0.05) -->
+    <color name="shadow_input_1">#01000000</color>
+    <color name="shadow_input_2">#02000000</color>
+    <!-- 사람 선택 sheet 사진 그림자 (Figma blur 4, FFE5B2 0.25) -->
+    <color name="shadow_photo_1">#03FFE5B2</color>
+    <color name="shadow_photo_2">#04FFE5B2</color>
+    <color name="shadow_photo_3">#07FFE5B2</color>
+    <color name="shadow_photo_4">#0CFFE5B2</color>
+    <!-- 사람 선택 sheet "전체 보기" 타일 그림자 (Figma blur 4, AFAFAF 0.34) -->
+    <color name="shadow_tile_1">#04AFAFAF</color>
+    <color name="shadow_tile_2">#05AFAFAF</color>
+    <color name="shadow_tile_3">#0BAFAFAF</color>
+    <color name="shadow_tile_4">#0FAFAFAF</color>
+
+    <!-- 버튼 gradient 양 끝 (Figma scan result 버튼) -->
+    <color name="btn_mint_start">#42CBBC</color>
+    <color name="btn_mint_end">#03B2A3</color>
+    <color name="btn_pink_start">#FFB496</color>
+    <color name="btn_pink_end">#FD805F</color>
+
+    <!-- 흰색과 검정 (기존 값 유지, 같은 색) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 글자 색 -->
+    <color name="text">#163238</color>
+    <color name="sub_text">#50595E</color>
+
+    <!-- 비밀번호 확인 글 (배경 FDFBF7 위에서 4.5:1 이상으로 계산한 값) -->
+    <color name="match_ok">#1B7A3E</color>
+    <color name="match_bad">#B3261E</color>
+
+    <!-- 회색 계열 -->
+    <color name="gray">#848484</color>
+    <color name="midgray">#A4A4A4</color>
+    <color name="midlight_gray">#C7C7C7</color>
+    <color name="light_gray">#EAEAEA</color>
+    <color name="more_light_gray">#EFEFEF</color>
+    <color name="best_light_gray">#F6F6F6</color>
+
+    <!-- 분홍 계열 -->
+    <color name="main_pink">#FE6644</color>
+    <color name="dark_pink">#BD4D34</color>
+    <color name="middark_pink">#FFA692</color>
+    <color name="middark_light_pink">#FFAF9E</color>
+    <color name="lightmid_dark_pink">#FFDDD1</color>
+    <color name="midpink">#FFD1BE</color>
+    <color name="lightmid_pink">#FFE7DF</color>
+    <color name="pink">#FFF3EE</color>
+
+    <!-- 민트 계열 -->
+    <color name="main_mint">#2CC2B1</color>
+    <color name="dark_mint">#1BA293</color>
+    <color name="mint">#D4F3EC</color>
+    <color name="light_mint">#F0FAF9</color>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 입력 바 위쪽 그림자 근사 (offset -4, blur 2, black 0.04). 바 위에 4dp 높이로 붙임 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="90"
+        android:endColor="@android:color/transparent"
+        android:startColor="@color/shadow_card_1" />
+</shape>

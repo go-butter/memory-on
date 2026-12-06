@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_card_shadow와 같은 방식 (offset 0, blur 4, black 0.17, 겹 alpha도 같음)인데 본체 반지름만 29
+     (Figma scan result 정보 카드 350x79). 겹마다 반지름 +1dp: 바깥 33, 32, 31, 30, 본체 29. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_4" />
+            <corners android:radius="33dp" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_3" />
+            <corners android:radius="32dp" />
+        </shape>
+    </item>
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_2" />
+            <corners android:radius="31dp" />
+        </shape>
+    </item>
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_1" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+    <item
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="@color/card_background"
+                android:endColor="@color/card_bottom" />
+            <corners android:radius="29dp" />
+        </shape>
+    </item>
+</layer-list>

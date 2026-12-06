@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma select_people_popup (390x505, 위 radius 25). 사진 격자는 코드에서 채움 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:clipChildren="false"
+    android:orientation="vertical"
+    android:paddingBottom="42dp">
+
+    <!-- 격자 원점 x40 y41 -> 그림자 4dp 포함 x36 y37. 3열 (사진 중심 간격 114.5), 행 간격 118.5.
+         칸 너비는 86dp로 고정하고(큰 글자에서 이름이 길어도 오른쪽으로 넘치지 않게) 화면보다 길면 스크롤함.
+         아래 두 줄(직접 입력, 음성 입력)은 Figma에 없는 디자인 -->
+    <ScrollView
+        android:id="@+id/scroll_people"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/box_people"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <GridLayout
+                android:id="@+id/grid_people"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="36dp"
+                android:layout_marginTop="37dp"
+                android:clipChildren="false"
+                android:columnCount="3" />
+
+            <TextView
+                android:id="@+id/btn_sheet_custom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="29dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="29dp"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:minHeight="48dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:text="@string/select_people_custom"
+                android:textColor="@color/sub_text"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/btn_sheet_voice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:minHeight="48dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:text="@string/select_people_voice"
+                android:textColor="@color/sub_text"
+                android:textSize="18sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 버튼 y420 (격자 끝 383에서 37 아래), 158x43, x29 / x204 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_sheet_cancel"
+            android:layout_width="158dp"
+            android:layout_height="wrap_content"
+            android:minHeight="43dp"
+            android:layout_marginStart="29dp"
+            android:background="@drawable/bg_btn_cancel"
+            android:fontFamily="@font/nanum_square_round_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/select_people_cancel"
+            android:textColor="@color/dark_pink"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/btn_sheet_done"
+            android:layout_width="158dp"
+            android:layout_height="wrap_content"
+            android:minHeight="43dp"
+            android:layout_marginStart="17dp"
+            android:background="@drawable/bg_btn_done"
+            android:fontFamily="@font/nanum_square_round_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/select_people_done"
+            android:textColor="@color/dark_mint"
+            android:textSize="22sp" />
+    </LinearLayout>
+</LinearLayout>

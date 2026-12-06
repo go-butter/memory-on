@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 최근 알아 본 사람 카드와 같은 모양의 한 줄. 큰 글자에서 늘어나게 높이는 minHeight임 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="9dp"
+    android:background="@drawable/bg_card_shadow"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="87dp"
+    android:orientation="horizontal"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="12dp">
+
+    <ImageView
+        android:id="@+id/img_item_person"
+        android:layout_width="62dp"
+        android:layout_height="62dp"
+        android:background="@drawable/bg_round_rect_15"
+        android:clipToOutline="true"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_person_default" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="13dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_item_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="-0.01"
+            android:textColor="@color/text"
+            android:textSize="18sp"
+            app:fontFamily="@font/nanum_square_round_extrabold" />
+
+        <TextView
+            android:id="@+id/tv_item_when"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:letterSpacing="-0.01"
+            android:textColor="@color/sub_text"
+            android:textSize="15sp"
+            app:fontFamily="@font/nanum_square_round_regular" />
+    </LinearLayout>
+</LinearLayout>

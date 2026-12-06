@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_linked_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_linked_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/text"
+            android:textSize="20sp" />
+
+        <!-- 줄을 누르면 무언가 열릴 때만 보임 (LinkedRows) -->
+        <ImageView
+            android:id="@+id/img_linked_chevron"
+            android:layout_width="7dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_next"
+            android:visibility="gone"
+            app:tint="@color/dark_mint" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btn_unlink"
+        style="@style/Widget.Memory_on.AccountButton.Secondary"
+        android:text="@string/btn_unlink" />
+</LinearLayout>

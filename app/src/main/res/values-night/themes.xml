@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 기본 앱 테마. -->
+    <style name="Base.Theme.Memory_on" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- dark 테마는 여기서 수정함. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- 앱의 모든 Snackbar "확인" 같은 동작 글자는 강조색 (기본 보라색 대신) -->
+        <item name="snackbarButtonStyle">@style/Widget.Memory_on.SnackbarButton</item>
+        <!-- 모든 dialog의 버튼 글자는 강조색, 모든 TextView는 낱말 단위 줄바꿈 -->
+        <item name="alertDialogTheme">@style/ThemeOverlay.Memory_on.AlertDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Memory_on.MaterialAlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Memory_on.PickerDialog</item>
+        <item name="android:timePickerDialogTheme">@style/ThemeOverlay.Memory_on.PickerDialog</item>
+        <item name="android:textViewStyle">@style/Widget.Memory_on.TextView</item>
+    </style>
+</resources>

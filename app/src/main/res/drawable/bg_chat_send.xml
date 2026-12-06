@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 전송 원: 글이 없을 때(비활성) = Figma send_icon 원 #EAEAEA.
+     글이 있을 때(활성) = Figma에 프레임 없는 디자인 (민트 원) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/mint" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/light_gray" />
+        </shape>
+    </item>
+</selector>

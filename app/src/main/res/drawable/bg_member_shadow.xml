@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 사람 사진 그림자 (offset 0, blur 4, rgba(255,229,178,0.25)), 사진 78x78 radius 15
+     바깥 4dp 안에 4겹, 반지름은 겹마다 +1dp. 겹 alpha는 0.25*(1-Phi(d/2))를 1dp 띠마다 구해
+     8bit 누적 3, 7, 14, 26 (/255)이 되게 계산함. 사진이 위를 덮어서 안쪽은 안 보임. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_photo_1" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_photo_2" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_photo_3" />
+            <corners android:radius="17dp" />
+        </shape>
+    </item>
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_photo_4" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>

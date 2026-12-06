@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI 채팅 글 크기. 값은 Figma ai_chat(63:1462) 그대로. 크기를 바꿀 때는 여기만 고침 -->
+    <dimen name="chat_text_title">27sp</dimen>
+    <dimen name="chat_text_user">17sp</dimen>
+    <dimen name="chat_text_ai">15sp</dimen>
+    <dimen name="chat_text_chip">15sp</dimen>
+    <!-- 아래는 Figma에서 크기를 정한 값이 없어 이웃 값에 맞춘 값 -->
+    <dimen name="chat_text_input">17sp</dimen>
+    <dimen name="chat_text_suggest_title">14sp</dimen>
+    <!-- Figma 줄 높이 25 (사용자/AI 말풍선 모두) -->
+    <dimen name="chat_line_height">25sp</dimen>
+    <!-- 음성 입력 화면 (Figma ai_chat_voice 65:2092) 글 크기. 바꿀 때는 여기만 고침 -->
+    <dimen name="voice_text_title">27sp</dimen>
+    <dimen name="voice_text_label">30sp</dimen>
+    <dimen name="voice_text_recog">30sp</dimen>
+    <dimen name="voice_text_button">25sp</dimen>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tut_bg">#FDFBF7</color>
+    <color name="tut_text">#163238</color>
+    <color name="tut_sub">#50595E</color>
+    <color name="tut_pink">#FE6644</color>
+    <color name="tut_mint">#1BA293</color>
+    <color name="tut_main_mint">#2CC2B1</color>
+    <color name="tut_white">#FFFEFD</color>
+    <color name="tut_gray">#848484</color>
+    <color name="tut_light_gray">#EAEAEA</color>
+    <color name="tut_pink_soft">#FFF3EE</color>
+    <color name="tut_pink_mid">#FFE7DF</color>
+    <color name="tut_mint_soft">#D4F3EC</color>
+    <color name="tut_card_stroke">#EDEAE4</color>
+    <color name="tut_overlay">#B3000000</color>
+    <color name="tut_frame_stroke">#CFCAC0</color>
+    <color name="tut_frame_bg">#F4F1EA</color>
+</resources>

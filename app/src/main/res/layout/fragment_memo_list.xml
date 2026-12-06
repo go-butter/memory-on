@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo (109:159). y는 상태바 45dp를 뺀 값 (MainActivity가 상태바 inset을 padding으로 줌).
+     card는 그림자 4dp를 포함한 box: Figma card x13~378, y166~407 -> box x9~382, y121~366 (상태바 뺀 값). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="76dp">
+
+        <!-- top: Figma y 48 -> 3, 높이 50 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/memo_list_title"
+                android:textColor="@color/text"
+                android:textSize="27sp" />
+        </FrameLayout>
+
+        <!-- "등록된 사람": 글자 가운데 y101.5, 높이 23 -> 위 37 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="23dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="37dp"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/memo_list_registered"
+            android:textColor="@color/text"
+            android:textSize="18sp" />
+
+        <!-- 등록된 사람이 없을 때 card 대신 보이는 안내 -->
+        <TextView
+            android:id="@+id/txt_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+            android:fontFamily="@font/nanum_square_round_bold"
+            android:text="@string/memo_list_empty"
+            android:textColor="@color/sub_text"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
+        <!-- card box: 제목 아래 4 -->
+        <LinearLayout
+            android:id="@+id/card_people"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_memo_card_shadow"
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <!-- 첫 사진 위 14 (box 기준 18), 마지막 사진 아래 11. 행은 item_memo_person.xml -->
+            <LinearLayout
+                android:id="@+id/list_people"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="11dp" />
+        </LinearLayout>
+
+        <!-- 사람 추가하기: card 본체와 같은 너비 (card box 왼쪽 9 + 그림자 4 = 13, 오른쪽 8 + 4 = 12).
+             목록 행보다 연한 mint 단색이라 행이 아니라 버튼으로 보임. 큰 글자에서는 minHeight 위로 늘어남 -->
+        <TextView
+            android:id="@+id/btn_add_person"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="13dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_btn_mint_soft"
+            android:fontFamily="@font/nanum_square_round_bold"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/memo_list_add_person"
+            android:textColor="@color/dark_mint"
+            android:textSize="20sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_write "저장하기" 버튼: 350x57, radius 25, #FFAF9E -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/middark_light_pink" />
+    <corners android:radius="25dp" />
+</shape>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 최근 알아 본 사람 전체 목록. 위쪽 바는 activity_memo_detail.xml과 같음. 줄은 item_recent_scan.xml을 코드에서 넣음 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/home_recent_scan_title"
+            android:textColor="@color/text"
+            android:textSize="27sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:id="@+id/list_recent_scans"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tv_recent_scans_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="48dp"
+                android:layout_marginEnd="22dp"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.2"
+                android:text="@string/recent_scans_empty"
+                android:textColor="@color/sub_text"
+                android:textSize="18sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

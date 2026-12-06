@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 튜토리얼 글자 공통: 나눔스퀘어라운드 굵게 -->
+    <style name="TutText">
+        <item name="android:fontFamily">@font/nanum_square_round_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/tut_sub</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <!-- 줄바꿈이 낱말 하나만 남기지 않게 함 (lineBreakWordStyle은 API 33 미만에서는 무시됨) -->
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+    </style>
+    <style name="TutText.Center">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TutText.Cta">
+        <item name="android:textColor">@color/tut_bg</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">-0.05</item>
+    </style>
+    <style name="TutText.Title">
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/tut_text</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+    <!-- 아래 이전/다음/건너뛰기 버튼: 높이는 minHeight 56dp 이상, 글이 커지면 늘어남 -->
+    <style name="TutText.Nav">
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+    <style name="TutText.Nav.Next">
+        <item name="android:background">@drawable/bg_tut_btn_mint</item>
+        <item name="android:textColor">@color/tut_white</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="TutText.Nav.Prev">
+        <item name="android:background">@drawable/bg_tut_card</item>
+        <item name="android:textColor">@color/tut_text</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TutText.Nav.Skip">
+        <item name="android:textColor">@color/tut_sub</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TutText.Overlay">
+        <item name="android:textColor">@color/tut_bg</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

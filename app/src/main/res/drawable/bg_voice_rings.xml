@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma voice_ing_circle (65:2120): 233x233, 겹친 원 세 개 (pink, lightmid_pink, midpink). SVG의 cx/cy/rx/ry 그대로 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="233dp"
+    android:height="233dp"
+    android:viewportWidth="233"
+    android:viewportHeight="233">
+  <path
+      android:pathData="M0,116.5a116.5,116.5 0 1,0 233,0a116.5,116.5 0 1,0 -233,0Z"
+      android:fillColor="@color/pink" />
+  <path
+      android:pathData="M25.4021,116.5a89.3459,90.2218 0 1,0 178.6918,0a89.3459,90.2218 0 1,0 -178.6918,0Z"
+      android:fillColor="@color/lightmid_pink" />
+  <path
+      android:pathData="M50.8044,116.5a64.3816,63.9436 0 1,0 128.7632,0a64.3816,63.9436 0 1,0 -128.7632,0Z"
+      android:fillColor="@color/midpink" />
+</vector>

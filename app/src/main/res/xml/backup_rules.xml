@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Android 11 (API 30) 이하에서 사용됨. Android 12+는 data_extraction_rules.xml을 사용함.
+   참고: https://developer.android.com/guide/topics/data/autobackup
+-->
+<full-backup-content>
+    <!-- 얼굴 embedding이 든 파일과 SQLite DB는 기기 밖으로 나가면 안 됨. -->
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <!-- 어르신/보호자 역할 캐시. 다른 폰에 역할만 되살아나면 로그인과 어긋남 -->
+    <exclude domain="sharedpref" path="user_session.xml" />
+    <!-- 어르신 성함. 기기 안 자료라 다른 폰으로 옮기지 않음 -->
+    <exclude domain="sharedpref" path="elder_profile.xml" />
+</full-backup-content>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. 시작 화면: 시작하기 + 건너뛰기. 글자가 커져도 버튼이 늘어나게 minHeight를 씀 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tut_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:paddingVertical="16dp">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="64dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/tut_cd_logo"
+            android:src="@drawable/img_logo" />
+
+        <TextView
+            android:id="@+id/tutIntroText"
+            style="@style/TutText.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/tut_choice_title" />
+
+        <TextView
+            android:id="@+id/btnTutStart"
+            style="@style/TutText.Cta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_tut_cta_mint"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="62dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:text="@string/tut_btn_start" />
+
+        <TextView
+            android:id="@+id/btnTutStartSkip"
+            style="@style/TutText.Nav.Skip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:contentDescription="@string/tut_cd_skip"
+            android:text="@string/tut_btn_skip" />
+    </LinearLayout>
+</ScrollView>

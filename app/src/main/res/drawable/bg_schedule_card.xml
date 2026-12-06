@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma calendar_scoll 일정 목록 card: 336x279, radius 25, #FFFEFD. 그림자 없음 (Figma에 지정 없음) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/card_background" />
+    <corners android:radius="25dp" />
+</shape>

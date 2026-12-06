@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 사진 고르기 전 안내 팝업. 카드, 제목, 안내 글, 버튼 모양은 dialog_memo_confirm과 같은 팝업 스타일.
+     안내 글이 네 줄이라 고정 높이 대신 wrap_content로 두고, 아래 여백(24dp)을 양옆 여백(24dp)과 같게 둠 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="312dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup_card"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="40dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:id="@+id/text_popup_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:minHeight="26dp"
+        android:text="@string/register_guide_title"
+        android:textColor="@color/text"
+        android:textSize="21sp" />
+
+    <TextView
+        android:id="@+id/text_popup_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center_horizontal"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:lineSpacingMultiplier="1.25"
+        android:text="@string/register_guide_message"
+        android:textColor="@color/sub_text"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btn_popup_primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_popup_primary"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:minHeight="57dp"
+        android:text="@string/register_dialog_ok"
+        android:textColor="@color/card_background"
+        android:textSize="20sp" />
+</LinearLayout>

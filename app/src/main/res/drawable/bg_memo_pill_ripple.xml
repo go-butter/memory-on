@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 메모 pill 누름 효과. mask가 없어서 ripple이 bg_memo_pill의 둥근 모양 안에만 그려짐 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/light_gray">
+    <item android:drawable="@drawable/bg_memo_pill" />
+</ripple>

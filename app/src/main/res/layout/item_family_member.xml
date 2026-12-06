@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 사람 한 칸. 사진 78x78 (radius 15) + 그림자 4dp를 포함한 86x86 box, 이름은 사진 가운데 y96.5.
+     선택 표시(ring)는 Figma에 없는 디자인: 사진 둘레 stroke를 코드에서 켜고 끔 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="86dp"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/box_photo"
+        android:layout_width="86dp"
+        android:layout_height="86dp"
+        android:background="@drawable/bg_member_shadow"
+        android:padding="4dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/img_photo"
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Memory_on.MemberPhoto"
+            app:strokeColor="@android:color/transparent"
+            app:strokeWidth="3dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center_horizontal"
+        android:maxLines="2"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:textColor="@color/black"
+        android:textSize="15sp" />
+</LinearLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma name_icon.svg (name_icon 144:1209) 에서 받은 SVG를 그대로 옮김 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="25dp"
+    android:height="25dp"
+    android:viewportWidth="25"
+    android:viewportHeight="25">
+    <path
+        android:pathData="M23.4375 3V10.8125H21.875V9.25C21.875 8.4212 21.5458 7.62634 20.9597 7.04029C20.3737 6.45424 19.5788 6.125 18.75 6.125H14.0625V20.1875C14.0625 21.0163 14.3917 21.8112 14.9778 22.3972C15.5638 22.9833 16.3587 23.3125 17.1875 23.3125H18.75V24.875H6.25V23.3125H7.8125C8.6413 23.3125 9.43616 22.9833 10.0222 22.3972C10.6083 21.8112 10.9375 21.0163 10.9375 20.1875V6.125H6.25C5.4212 6.125 4.62634 6.45424 4.04029 7.04029C3.45424 7.62634 3.125 8.4212 3.125 9.25V10.8125H1.5625V3H23.4375Z"
+        android:fillColor="#848484" />
+</vector>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma person_image.svg (person_image 144:1270 (원 + 사람)) 에서 받은 SVG를 그대로 옮김 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="114dp"
+    android:height="114dp"
+    android:viewportWidth="114"
+    android:viewportHeight="114">
+    <path
+        android:pathData="M0,57 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="57"
+                android:startY="0"
+                android:endX="57"
+                android:endY="114"
+                android:type="linear">
+                <item android:offset="0" android:color="#42CBBC" />
+                <item android:offset="1" android:color="#03B2A3" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M27.625 92.25C27.625 92.25 21.75 92.25 21.75 86.375C21.75 80.5 27.625 62.875 57 62.875C86.375 62.875 92.25 80.5 92.25 86.375C92.25 92.25 86.375 92.25 86.375 92.25H27.625ZM57 57C61.6744 57 66.1574 55.1431 69.4628 51.8378C72.7681 48.5324 74.625 44.0494 74.625 39.375C74.625 34.7006 72.7681 30.2176 69.4628 26.9122C66.1574 23.6069 61.6744 21.75 57 21.75C52.3256 21.75 47.8426 23.6069 44.5372 26.9122C41.2319 30.2176 39.375 34.7006 39.375 39.375C39.375 44.0494 41.2319 48.5324 44.5372 51.8378C47.8426 55.1431 52.3256 57 57 57Z"
+        android:fillColor="#FDFBF7" />
+</vector>

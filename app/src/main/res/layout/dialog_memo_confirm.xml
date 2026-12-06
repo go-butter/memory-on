@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 저장/나가기 팝업 message: 320x311 → 너비 312. 위쪽 여백 44, 제목(21sp), 안내 글(18sp, 줄간격 1.25),
+     위쪽 버튼, 아래쪽 버튼 (둘 다 가운데, 너비 288, 높이 57 이상). 팝업이 창 너비로 늘어나서 안쪽 너비는 고정함. 글은 코드에서 채움.
+     전에는 높이 331dp 고정에 y 좌표로 놓아서 마지막 버튼 아래 여백이 없었음 → wrap_content로 바꾸고 아래 여백 24dp를 둠.
+     (큰 글자에서 글이 길어져도 버튼이 겹치지 않음). 간격은 전 y 좌표와 같게 둠: 제목 끝→안내 16, 안내 시작→위쪽 버튼 74(최소), 버튼 사이 13 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="312dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup_card"
+    android:orientation="vertical"
+    android:paddingTop="44dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:id="@+id/text_popup_title"
+        android:layout_width="262dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:minHeight="26dp"
+        android:textColor="@color/text"
+        android:textSize="21sp" />
+
+    <TextView
+        android:id="@+id/text_popup_message"
+        android:layout_width="262dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center_horizontal"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:lineSpacingMultiplier="1.25"
+        android:minHeight="58dp"
+        android:textColor="@color/sub_text"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btn_popup_primary"
+        android:layout_width="288dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_popup_primary"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:minHeight="57dp"
+        android:textColor="@color/card_background"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/btn_popup_secondary"
+        android:layout_width="288dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="13dp"
+        android:background="@drawable/bg_popup_secondary"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:minHeight="57dp"
+        android:textColor="@color/sub_text"
+        android:textSize="20sp" />
+</LinearLayout>

@@ -1,0 +1,176 @@
+<resources>
+    <!-- 하단 탭(BottomNavigationView) 라벨 전용. android:/app: 둘 다 넣어서
+         API 26 미만에서도 지원 라이브러리가 fontFamily를 적용하게 함
+         (다만 BottomNavigationView 내부 TextView는 AppCompat가 감싸는
+         View가 아니라서 API 26 미만에서는 적용 안 될 수 있음). -->
+    <style name="TextAppearance.Memory_on.TabLabel" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@font/pretendard_semibold</item>
+        <item name="fontFamily">@font/pretendard_semibold</item>
+    </style>
+
+    <!-- Figma tapbar(183:1142)는 선택 시 아이콘/글자 색만 바뀌고 알약 배경이
+         없음. Material3 테마의 기본 active indicator pill을 투명하게 꺼서
+         없앰 (크기를 0으로 만들면 레이아웃이 틀어질 수 있어 색만 지움). -->
+    <style name="Widget.Memory_on.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- 홈 머리글 오른쪽 링크("달력 보기 >", "전체 보기 >") 공통 모양. 글자 16sp bold 민트, 눌림 48dp 이상, 오른쪽 padding 없음 -->
+    <style name="Widget.Memory_on.HeaderLink" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">8dp</item>
+    </style>
+
+    <style name="Widget.Memory_on.HeaderLink.Text">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">@color/dark_mint</item>
+        <item name="android:textSize">16sp</item>
+        <item name="fontFamily">@font/nanum_square_round_bold</item>
+    </style>
+
+    <!-- 달력 탭 CalendarView. Figma의 날짜/요일 글자 크기와 색에 맞춤 (폰트는 기본 폰트).
+         선택한 날 원 색은 theme의 colorControlActivated를 씀. -->
+    <style name="TextAppearance.Memory_on.CalendarDay" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="Widget.Memory_on.CalendarView" parent="android:Widget.Material.CalendarView">
+        <item name="android:dateTextAppearance">@style/TextAppearance.Memory_on.CalendarDay</item>
+        <item name="android:weekDayTextAppearance">@style/TextAppearance.Memory_on.CalendarDay</item>
+    </style>
+
+    <style name="ThemeOverlay.Memory_on.CalendarView" parent="">
+        <item name="colorControlActivated">@color/main_pink</item>
+        <item name="android:colorControlActivated">@color/main_pink</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/gray</item>
+    </style>
+    <!-- 사람 선택 sheet 사진: radius 15 (Figma person 사진) -->
+    <style name="ShapeAppearance.Memory_on.MemberPhoto" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">15dp</item>
+    </style>
+    <!-- 기억 노트 상세 큰 사진: radius 25 (Figma memo_detail jieun 347x194) -->
+    <style name="ShapeAppearance.Memory_on.BigPhoto" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">25dp</item>
+    </style>
+
+    <!-- 가족 등록 화면 (Figma register 144:1140). 글자는 sp, 높이는 minHeight로 큰 글자에서도 안 잘림 -->
+    <style name="RegisterSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/nanum_square_round_extrabold</item>
+        <item name="fontFamily">@font/nanum_square_round_extrabold</item>
+    </style>
+
+    <style name="RegisterNotice">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/nanum_square_round_regular</item>
+        <item name="fontFamily">@font/nanum_square_round_regular</item>
+    </style>
+
+    <!-- 기본 정보 한 줄: 아이콘 + 이름(굵게) + 값 (Figma register_input1~3) -->
+    <style name="RegisterRowLabel">
+        <item name="android:layout_width">80dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/nanum_square_round_bold</item>
+        <item name="fontFamily">@font/nanum_square_round_bold</item>
+    </style>
+
+    <style name="RegisterRowValue">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@null</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/midgray</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">@font/nanum_square_round_regular</item>
+        <item name="fontFamily">@font/nanum_square_round_regular</item>
+    </style>
+
+    <!-- 기억 노트 입력 칸 (Figma input_memo 314x124, 안 글자 16 Bold gray) -->
+    <style name="RegisterMemoInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_input_memo</item>
+        <item name="android:gravity">top|start</item>
+        <item name="android:inputType">textMultiLine</item>
+        <item name="android:minHeight">124dp</item>
+        <item name="android:padding">18dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/gray</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/nanum_square_round_bold</item>
+        <item name="fontFamily">@font/nanum_square_round_bold</item>
+    </style>
+
+    <!-- Snackbar 동작 버튼(예: "확인")의 글자색. 어두운 Snackbar 바탕에서 보이는 앱 강조색(main_pink) -->
+    <style name="Widget.Memory_on.SnackbarButton" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/main_pink</item>
+    </style>
+    <!-- 어르신 가입/보호자 연결 화면의 큰 버튼. 높이는 minHeight라 큰 글자에서 늘어남 -->
+    <style name="Widget.Memory_on.AccountButton" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:background">@drawable/bg_popup_primary</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">@font/nanum_square_round_bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">57dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textColor">@color/card_background</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="Widget.Memory_on.AccountButton.Secondary">
+        <item name="android:background">@drawable/bg_popup_secondary</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <!-- 앱의 모든 TextView 기본 style. 한국어 줄바꿈을 낱말(구) 단위로 함 (API 33+, values-v33). 그 아래는 AppCompat 기본 그대로 -->
+    <style name="Widget.Memory_on.TextView" parent="Widget.AppCompat.TextView" />
+
+    <!-- AlertDialog 버튼(확인 등) 글자색을 앱 강조색(dark_mint)으로. 이 overlay는 dialog 안에서만 쓰여서 다른 화면 색은 안 바뀜 -->
+    <style name="ThemeOverlay.Memory_on.AlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="colorPrimary">@color/dark_mint</item>
+        <item name="colorAccent">@color/dark_mint</item>
+    </style>
+    <style name="ThemeOverlay.Memory_on.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/dark_mint</item>
+        <item name="colorAccent">@color/dark_mint</item>
+    </style>
+    <!-- 날짜/시간 선택 창 (android.app.DatePickerDialog, TimePickerDialog) -->
+    <style name="ThemeOverlay.Memory_on.PickerDialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorPrimary">@color/dark_mint</item>
+        <item name="colorAccent">@color/dark_mint</item>
+    </style>
+</resources>

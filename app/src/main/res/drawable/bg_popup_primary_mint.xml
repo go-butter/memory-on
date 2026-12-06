@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 삭제 팝업 "삭제하기" 버튼 (delete_btn 185:1597): radius 25, #2CC2B1. 크기는 다른 팝업 버튼과 같게 288x57 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/main_mint" />
+    <corners android:radius="25dp" />
+</shape>

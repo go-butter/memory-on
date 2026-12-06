@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma add_schedule location_icon (18x26, gradient). Home의 ic_location(10x14, 회색)과 다른 아이콘 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="18dp"
+    android:height="26dp"
+    android:viewportWidth="18"
+    android:viewportHeight="26">
+  <path
+      android:pathData="M10.1109,25.4158C12.5156,22.1472 18,14.2251 18,9.7753C18,4.37852 13.9688,0 9,0C4.03125,0 0,4.37852 0,9.7753C0,14.2251 5.48438,22.1472 7.88906,25.4158C8.46562,26.1947 9.53438,26.1947 10.1109,25.4158ZM9,6.51686C9.79565,6.51686 10.5587,6.86016 11.1213,7.47124C11.6839,8.08231 12,8.91111 12,9.7753C12,10.6395 11.6839,11.4683 11.1213,12.0794C10.5587,12.6904 9.79565,13.0337 9,13.0337C8.20435,13.0337 7.44129,12.6904 6.87868,12.0794C6.31607,11.4683 6,10.6395 6,9.7753C6,8.91111 6.31607,8.08231 6.87868,7.47124C7.44129,6.86016 8.20435,6.51686 9,6.51686Z"
+      android:fillType="evenOdd">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:startX="9"
+          android:startY="0"
+          android:endX="9"
+          android:endY="26"
+          android:type="linear">
+        <item android:offset="0" android:color="#FFFFB496"/>
+        <item android:offset="1" android:color="#FFFD805F"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+</vector>

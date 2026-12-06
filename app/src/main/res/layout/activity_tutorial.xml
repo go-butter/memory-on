@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 사용법 튜토리얼: 화면 10장을 ViewFlipper로 보여 줌 (0~4는 Figma, 5~9는 코드에서 더함. 순서는 TutorialActivity의 STEP_* 값과 같아야 함).
+     아래 줄은 모든 화면이 같이 씀: 설명 화면은 큰 이전/다음, 눌러 보기 화면(홈, 촬영, AI비서 누르기)은 작은 이전만 보임 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tut_bg"
+    android:orientation="vertical">
+
+    <ViewFlipper
+        android:id="@+id/tutFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:inAnimation="@android:anim/fade_in"
+        android:outAnimation="@android:anim/fade_out">
+
+        <include layout="@layout/tut_step0_splash" />
+        <include layout="@layout/tut_step1_intro" />
+        <include layout="@layout/tut_step2_home" />
+        <include layout="@layout/tut_step3_scan" />
+        <include layout="@layout/tut_step4_result" />
+        <include layout="@layout/tut_step5_memo" />
+        <include layout="@layout/tut_step6_schedule" />
+        <include layout="@layout/tut_step7_ai" />
+        <include layout="@layout/tut_step8_done" />
+        <include layout="@layout/tut_step_ai_try" />
+    </ViewFlipper>
+
+    <LinearLayout
+        android:id="@+id/tutNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/tutNavBig"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnTutPrev"
+                style="@style/TutText.Nav.Prev"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tut_btn_prev" />
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/btnTutNext"
+                style="@style/TutText.Nav.Next"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.4"
+                android:text="@string/tut_btn_next" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnTutPrevSmall"
+                style="@style/TutText.Nav.Skip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tut_btn_prev"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btnTutSkip"
+                style="@style/TutText.Nav.Skip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/tut_cd_skip"
+                android:text="@string/tut_btn_skip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

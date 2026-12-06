@@ -1,0 +1,11 @@
+// Firestore 규칙: 앱(클라이언트)은 아무것도 읽거나 쓰지 못함.
+// 모든 읽기/쓰기는 relay-server가 Admin SDK로 함 (Admin SDK는 이 규칙을 거치지 않음).
+// 이 파일은 의도를 적어 둔 것임. Firebase 콘솔에 올리는 것은 사용자가 직접 함 (콘솔의 실제 규칙은 확인 못 함).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Android 12 (API 31) 이상에서 사용됨.
+   참고: https://developer.android.com/about/versions/12/backup-restore#xml-changes
+-->
+<data-extraction-rules>
+    <!-- 얼굴 embedding이 든 파일과 DB는 기기 밖으로 나가면 안 되기 때문에
+         internal 파일과 DB를 cloud backup, device transfer에서 제외함. -->
+    <cloud-backup>
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <!-- 어르신/보호자 역할 캐시 -->
+        <exclude domain="sharedpref" path="user_session.xml" />
+        <exclude domain="sharedpref" path="elder_profile.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="user_session.xml" />
+        <exclude domain="sharedpref" path="elder_profile.xml" />
+    </device-transfer>
+</data-extraction-rules>

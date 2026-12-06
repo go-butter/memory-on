@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_bg pill: x21, 352x41 (최소 높이), 글자 x36 15sp Regular, edit 아이콘 17dp 오른쪽 끝에서 약 12.
+     글은 한 줄, 넘치면 끝에 "…" (전체 글은 수정 화면과 통합 메모에서 보임). pill 전체를 누르면 수정 화면 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="21dp"
+    android:layout_marginTop="3dp"
+    android:layout_marginEnd="17dp"
+    android:background="@drawable/bg_memo_pill_ripple"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="41dp"
+    android:orientation="horizontal"
+    android:paddingStart="15dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="10dp">
+
+    <TextView
+        android:id="@+id/text_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/nanum_square_round_regular"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:maxLines="1"
+        android:textColor="@color/text"
+        android:textSize="15sp" />
+
+    <ImageView
+        android:id="@+id/btn_edit"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/cd_memo_edit"
+        android:src="@drawable/ic_edit" />
+</LinearLayout>

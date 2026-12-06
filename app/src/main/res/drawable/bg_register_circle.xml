@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 얼굴 사진 원 (등록 화면 위쪽 큰 원, 등록된 가족 목록의 작은 원) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/more_light_gray" />
+</shape>

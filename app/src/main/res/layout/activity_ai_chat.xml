@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma ai_chat (63:1462). y는 상태바 45를 뺀 값 (상태바는 root padding으로 처리).
+     배경은 Figma 흰색 대신 다른 화면과 같은 @color/background.
+     글 크기는 values/dimens.xml 한 곳에서 정함 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:id="@+id/layout_chat"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <!-- top: Figma y48 -> 3, 높이 50 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/title_ai_chat"
+            android:textColor="@color/text"
+            android:textSize="@dimen/chat_text_title" />
+    </FrameLayout>
+
+    <ScrollView
+        android:id="@+id/scroll_chat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp">
+
+        <!-- 인사말 위 간격: Figma 70 - (3 + 50) = 17, 말풍선 margin 15 + 2 -->
+        <LinearLayout
+            android:id="@+id/list_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="2dp">
+
+            <!-- 인사말: 정적 AI 말풍선 (대화 기록이 아니라 AI로 보내는 context에 안 들어감) -->
+            <FrameLayout
+                android:id="@+id/greeting_holder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- how_to_ask: 글 제목 (Figma x22, 글 가운데 y273) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:lineHeight="20sp"
+                android:text="@string/ai_chat_suggest_title"
+                android:textColor="@color/text"
+                android:textSize="@dimen/chat_text_suggest_title" />
+
+            <!-- 칩 3개는 code에서 넣음 (첫 칩 위 간격 11 + 제목 아래 여백) -->
+            <LinearLayout
+                android:id="@+id/list_suggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- 대화 말풍선들. 칩 아래 Figma 간격 33 = 18 + 말풍선 margin 15 -->
+            <LinearLayout
+                android:id="@+id/list_messages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 입력 바 위쪽 그림자 (Figma send_input 그림자 근사) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:background="@drawable/bg_chat_input_shadow" />
+
+    <!-- send_input: Figma 높이 87, 입력칸 267x51 (x10 y19), 마이크 원 47 (x284), 전송 원 47 (x335) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_input_bar"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingTop="19dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="17dp">
+
+        <EditText
+            android:id="@+id/edit_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chat_input_field"
+            android:fontFamily="@font/nanum_square_round_family"
+            android:gravity="center_vertical|start"
+            android:hint="@string/ai_chat_input_hint"
+            android:includeFontPadding="false"
+            android:inputType="textMultiLine"
+            android:maxLines="4"
+            android:minHeight="51dp"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            android:textColor="@color/text"
+            android:textColorHint="@color/gray"
+            android:textSize="@dimen/chat_text_input" />
+
+        <!-- 버튼은 47이고 입력칸 가운데에 맞추려고 아래 2dp를 띄움 (입력칸 51 기준) -->
+        <ImageView
+            android:id="@+id/btn_mic"
+            android:layout_width="47dp"
+            android:layout_height="47dp"
+            android:layout_marginStart="7dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_chat_mic"
+            android:contentDescription="@string/cd_ai_chat_mic"
+            android:padding="7.5dp"
+            android:src="@drawable/ic_mic"
+            app:tint="@color/middark_pink" />
+
+        <ImageView
+            android:id="@+id/btn_send"
+            android:layout_width="47dp"
+            android:layout_height="47dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_chat_send"
+            android:contentDescription="@string/cd_ai_chat_send"
+            android:enabled="false"
+            android:padding="11.5dp"
+            android:src="@drawable/ic_send" />
+    </LinearLayout>
+
+</LinearLayout>
+
+    <!-- 음성 입력 전체 화면 (Figma ai_chat_voice 65:2092). 평소에는 gone -->
+    <include layout="@layout/layout_ai_chat_voice" />
+
+</FrameLayout>

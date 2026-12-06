@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma ask1~3 (63:1531~1533): 352x41, 글 x15, 화살표 24 (x317). 칩 사이 간격 11 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="19dp"
+    android:layout_marginTop="11dp"
+    android:layout_marginEnd="19dp"
+    android:background="@drawable/bg_chat_suggestion"
+    android:gravity="center_vertical"
+    android:minHeight="41dp"
+    android:orientation="horizontal"
+    android:paddingStart="15dp"
+    android:paddingEnd="11dp">
+
+    <TextView
+        android:id="@+id/text_suggestion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="@font/nanum_square_round_family"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/sub_text"
+        android:textSize="@dimen/chat_text_chip" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_arrow_up_right" />
+</LinearLayout>

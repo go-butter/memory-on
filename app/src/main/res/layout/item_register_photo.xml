@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 사진 페이지의 한 줄 (RegisterViewModel의 PhotoItem): 작은 원 썸네일, "N번째 사진" + 상태, 오른쪽에 동작 하나.
+     받아들인 사진: 초록 "✓ 완료" + 회색 "삭제". 거절한 사진: 빨간 이유 + 강조색 "재등록". 한 줄에 버튼은 하나. 글자가 커지면 줄이 늘어남 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <ImageView
+        android:id="@+id/img_photo_preview"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_register_circle"
+        android:clipToOutline="true"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_photo_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text"
+            android:textSize="18sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+
+        <TextView
+            android:id="@+id/text_photo_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+    </LinearLayout>
+
+    <!-- 동작 버튼 자리. 받아들인 사진은 "삭제"만, 거절한 사진은 "재등록"만 보임.
+         두 버튼은 같은 크기와 모양이고 바탕과 글자색만 다름 (재등록은 강조색, 삭제는 회색) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/btn_photo_repick"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_btn_cancel"
+            android:gravity="center"
+            android:minWidth="80dp"
+            android:minHeight="48dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/register_photo_repick"
+            android:textColor="@color/dark_pink"
+            android:textSize="16sp"
+            android:visibility="gone"
+            app:fontFamily="@font/nanum_square_round_bold" />
+
+        <TextView
+            android:id="@+id/btn_photo_remove"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_register_btn_gray"
+            android:contentDescription="@string/cd_register_photo_remove"
+            android:gravity="center"
+            android:minWidth="80dp"
+            android:minHeight="48dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/register_photo_remove"
+            android:textColor="@color/sub_text"
+            android:textSize="16sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- debug에서만 PC의 중계 서버(에뮬레이터의 10.0.2.2, 사설 주소)에 붙으려고 함. targetSdk 37부터 사설 주소 접속에는
+         이 권한이 필요함 (없으면 연결이 조용히 시간 초과됨). release에는 넣지 않음 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- debug에서만 에뮬레이터의 PC(10.0.2.2)로 평문 HTTP를 허용함. release에는 없음 -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+
+</manifest>

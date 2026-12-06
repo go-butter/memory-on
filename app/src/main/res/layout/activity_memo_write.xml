@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_write (109:273), 수정 모드는 memo_edit_write (112:322). y는 상태바 45를 뺀 값 (상태바는 root padding으로 처리).
+     메모 칸은 AI 메모 / 비밀 메모 두 개. 안내 문구는 AI 메모 hint 안에 있음.
+     본문은 ScrollView라 글이 늘어나거나 키보드가 올라와도 스크롤됨.
+     수정 모드에서 바뀌는 것(제목, 날짜 두 줄, 캘린더 줄 숨김, 메모 삭제 버튼)은 MemoWriteActivity가 처리함. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- top: Figma y 48 -> 3, 높이 50 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:id="@+id/text_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/memo_write_title"
+            android:textColor="@color/text"
+            android:textSize="27sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+            <!-- 맨 아래 버튼 아래 32dp 틈. 내비게이션 바 높이는 root padding(systemBars.bottom)이 따로 더함 -->
+
+            <!-- 사람: 사진 78 (그림자 포함 86) x15, 이름 x112 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_member_shadow"
+                    android:padding="4dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/img_photo"
+                        android:layout_width="78dp"
+                        android:layout_height="78dp"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Memory_on.MemberPhoto" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/box_name_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nanum_square_round_extrabold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/text"
+                        android:textSize="27sp" />
+
+                    <TextView
+                        android:id="@+id/text_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/nanum_square_round_regular"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/sub_text"
+                        android:textSize="20sp" />
+
+                    <!-- 수정 모드만: Figma 112:322 "작성 / 수정" 두 줄 (라벨 Bold 14 x93, 날짜 Regular 14 x125).
+                         수정 줄은 updated_at이 있을 때만 보임 -->
+                    <LinearLayout
+                        android:id="@+id/row_created"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nanum_square_round_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.01"
+                            android:text="@string/memo_edit_created"
+                            android:textColor="@color/text"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/text_created"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/nanum_square_round_regular"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.01"
+                            android:textColor="@color/sub_text"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_updated"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nanum_square_round_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.01"
+                            android:text="@string/memo_edit_updated"
+                            android:textColor="@color/text"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/text_updated"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/nanum_square_round_regular"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.01"
+                            android:textColor="@color/sub_text"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 메모 card: add_schedule card 3 (Figma 129:317)과 같은 모양, 같은 라벨과 비밀 메모 hint.
+                 두 칸 다 낮게(minHeight 72dp) 시작하고 글자를 칠수록 늘어남 (고정 높이와 안쪽 스크롤 없음).
+                 AI 메모 hint에 "민감한 정보는 적지 말아 주세요" 안내를 둠 -->
+            <LinearLayout
+                android:id="@+id/box_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_input_card_shadow"
+                android:orientation="vertical"
+                android:padding="7dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="22dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="19dp"
+                    android:layout_marginEnd="15dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="9dp"
+                        android:layout_marginTop="1dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sparkle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:gravity="center_vertical"
+                        android:text="@string/add_schedule_label_ai_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/edit_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="11dp"
+                    android:layout_marginEnd="15dp"
+                    android:background="@drawable/bg_input_memo"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:gravity="top|start"
+                    android:hint="@string/memo_write_hint_ai"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minHeight="72dp"
+                    android:paddingStart="18dp"
+                    android:paddingTop="17dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/text"
+                    android:textColorHint="@color/gray"
+                    android:textSize="16sp"
+                    app:lineHeight="20sp" />
+
+                <View
+                    android:id="@+id/divider_secret"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginEnd="19dp"
+                    android:background="@color/light_gray" />
+
+                <LinearLayout
+                    android:id="@+id/row_secret_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="22dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="15dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_lock" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="9dp"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:gravity="center_vertical"
+                        android:text="@string/add_schedule_label_secret_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp" />
+                </LinearLayout>
+
+                <!-- 비밀 메모: 기기 밖으로 보내지 않음 (0011) -->
+                <EditText
+                    android:id="@+id/edit_secret"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="11.5dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="18.5dp"
+                    android:background="@drawable/bg_input_memo"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:gravity="top|start"
+                    android:hint="@string/add_schedule_hint_secret_memo"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minHeight="72dp"
+                    android:paddingStart="18dp"
+                    android:paddingTop="17dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/text"
+                    android:textColorHint="@color/gray"
+                    android:textSize="16sp"
+                    app:lineHeight="20sp" />
+            </LinearLayout>
+
+            <!-- 마이크: x144 (가운데) 102x102. 메모 card 아래 35 (수정 모드 Figma는 25). 음성 입력은 VoiceInputHelper (AI 메모 칸만) -->
+            <ImageView
+                android:id="@+id/btn_mic"
+                android:layout_width="102dp"
+                android:layout_height="102dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="35dp"
+                android:contentDescription="@string/cd_memo_mic"
+                android:src="@drawable/ic_memo_mic" />
+
+            <TextView
+                android:id="@+id/text_mic_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="29dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="19dp"
+                android:fontFamily="@font/nanum_square_round_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/memo_write_voice"
+                android:textColor="@color/main_pink"
+                android:textSize="20sp" />
+
+            <!-- "캘린더에 추가" 줄: x19 352x41, 아이콘 x19 (줄 기준), 글자 x46.
+                 수정 모드에서는 숨김 (Figma 112:322에는 있지만 수정할 때 일정을 다시 뽑지 않기로 함) -->
+            <LinearLayout
+                android:id="@+id/row_add_cal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="19dp"
+                android:layout_marginTop="44dp"
+                android:layout_marginEnd="19dp"
+                android:background="@drawable/bg_memo_cal_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="41dp"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_marginStart="19dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_memo_calendar" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/memo_write_add_cal"
+                    android:textColor="@color/gray"
+                    android:textSize="15sp" />
+
+                <!-- 앱 테마(Theme.Material3)의 switchStyle이 thumbTint/trackTint(m3_switch_*, colorPrimary 계열)를
+                     defStyleAttr로 넣음. style만 AppCompat으로 바꾸면 그 두 값은 안 덮여서 보라색이 남으므로
+                     tint를 @null로 직접 지워야 아래 drawable 색(main_mint / midlight_gray)이 그대로 보임 -->
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switch_add_cal"
+                    style="@style/Widget.AppCompat.CompoundButton.Switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:background="@null"
+                    android:padding="0dp"
+                    android:thumb="@drawable/bg_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/bg_switch_track"
+                    app:trackTint="@null" />
+            </LinearLayout>
+
+            <!-- 저장하기: x18 350x57, 줄 아래 11 -->
+            <TextView
+                android:id="@+id/btn_save"
+                android:layout_width="match_parent"
+                android:layout_height="57dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginEnd="22dp"
+                android:background="@drawable/bg_btn_memo_save"
+                android:fontFamily="@font/nanum_square_round_extrabold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.01"
+                android:text="@string/memo_write_save"
+                android:textColor="@color/card_background"
+                android:textSize="20sp" />
+
+            <!-- 수정 모드만: Figma edit_delete_btn (185:1561) x19 350x57, "수정 완료" 아래 18.
+                 bin 아이콘 22x23 + "메모 삭제" ExtraBold 20. Figma 글자는 민트 gradient(#42CBBC→#03B2A3)인데 main_mint 한 색으로 근사함 -->
+            <LinearLayout
+                android:id="@+id/btn_delete"
+                android:layout_width="match_parent"
+                android:layout_height="57dp"
+                android:layout_marginStart="19dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="21dp"
+                android:background="@drawable/bg_btn_memo_delete"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="23dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_trash" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/nanum_square_round_extrabold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/memo_edit_delete"
+                    android:textColor="@color/main_mint"
+                    android:textSize="20sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+
+    <!-- 음성 입력 전체 화면 (VoiceInputHelper). 말한 글은 AI 메모 칸에만 채움 -->
+    <include layout="@layout/layout_ai_chat_voice" />
+</FrameLayout>

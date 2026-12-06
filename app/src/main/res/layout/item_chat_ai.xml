@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma chat_ai_1 (63:1534). 363폭, 프로필 41 (x12), 글 x65, 스피커 원 40 (x311).
+     Figma 높이는 128 (4줄 글 100 + 위아래 14). 글이 짧으면 프로필 높이(41+14*2=69)까지 줄어듦.
+     위 간격 15는 말풍선 사이 간격 (Figma에는 말풍선이 둘뿐이라 정한 값) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="14dp"
+    android:layout_marginTop="15dp"
+    android:layout_marginEnd="13dp"
+    android:background="@drawable/bg_chat_ai"
+    android:gravity="center_vertical"
+    android:minHeight="69dp"
+    android:orientation="horizontal"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
+
+    <ImageView
+        android:layout_width="41dp"
+        android:layout_height="41dp"
+        android:layout_gravity="top"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_chat_profile"
+        android:importantForAccessibility="no"
+        android:padding="5.6dp"
+        android:src="@drawable/img_chat_profile" />
+
+    <TextView
+        android:id="@+id/text_message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:fontFamily="@font/nanum_square_round_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:lineHeight="@dimen/chat_line_height"
+        android:textColor="@color/text"
+        android:textSize="@dimen/chat_text_ai" />
+
+    <ImageView
+        android:id="@+id/btn_speaker"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_chat_speaker_ai"
+        android:contentDescription="@string/cd_ai_chat_speaker"
+        android:padding="10dp"
+        android:src="@drawable/ic_chat_speaker"
+        app:tint="@color/dark_mint" />
+</LinearLayout>

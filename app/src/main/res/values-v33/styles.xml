@@ -1,0 +1,6 @@
+<resources>
+    <!-- API 33+: 한국어를 낱말 중간에서 끊지 않음 (예: "주세/요"). 낮은 버전은 values/styles.xml의 기본 동작 -->
+    <style name="Widget.Memory_on.TextView" parent="Widget.AppCompat.TextView">
+        <item name="android:lineBreakWordStyle">phrase</item>
+    </style>
+</resources>

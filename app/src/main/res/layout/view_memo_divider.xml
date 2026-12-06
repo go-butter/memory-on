@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma recent_register_line: #EAEAEA. 사진 box 아래 5, 다음 box 위 4 (행 간격 78) -->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="4dp"
+    android:background="@color/light_gray" />

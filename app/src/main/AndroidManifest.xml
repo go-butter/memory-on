@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <!-- 음성 입력용 마이크는 없어도 설치되게 함 -->
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- AI 중계 서버 호출용. ML Kit가 이미 merged manifest에 넣어 둔 권한을 직접 적음 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- AI 채팅 음성 입력용. 기기 안 인식(createOnDeviceSpeechRecognizer)만 씀 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Android 11 이상에서 TextToSpeech가 엔진을 찾으려면 필요 (공식 문서). 권한이 아님 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/img_chat_profile"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/img_chat_profile"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Memory_on">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ScanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ScanResultActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FamilyRegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AiChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RecentScansActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MemoDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MemoWriteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PersonNoteActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AddScheduleActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SignUpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianInviteActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianLinkActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianHomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianElderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianPersonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianMemoEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ElderNameActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".GuardianCalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianScheduleActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuardianScheduleEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".QrScanActivity"
+            android:exported="false" />
+
+        <!-- 보호자에게 보내는 QR 이미지를 cache 폴더에서 공유 시트로 내주는 용도. 권한이 아님 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

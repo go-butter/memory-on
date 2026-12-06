@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 어르신 성함 입력. 큰 글씨(sp)와 minHeight만 써서 글자 크기를 키워도 늘어남.
+     음성 입력 화면은 가족 등록 관계 칸과 같은 layout_ai_chat_voice (VoiceInputHelper) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <ScrollView
+        android:id="@+id/scroll_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- 내 정보에서 고칠 때만 보임 -->
+            <ImageView
+                android:id="@+id/btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="-12dp"
+                android:contentDescription="@string/cd_btn_back"
+                android:padding="17dp"
+                android:scaleX="-1"
+                android:src="@drawable/ic_next"
+                android:visibility="gone"
+                app:tint="@color/gray" />
+
+            <TextView
+                android:id="@+id/text_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/elder_name_title"
+                android:textColor="@color/text"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/elder_name_guide"
+                android:textColor="@color/sub_text"
+                android:textSize="22sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/elder_name_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPersonName"
+                        android:maxLength="20"
+                        android:maxLines="1"
+                        android:minHeight="64dp"
+                        android:textColor="@color/text"
+                        android:textSize="24sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <ImageView
+                    android:id="@+id/btn_mic"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_chat_mic"
+                    android:contentDescription="@string/cd_elder_name_mic"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_mic"
+                    app:tint="@color/middark_pink" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_next"
+                style="@style/Widget.Memory_on.AccountButton"
+                android:layout_marginTop="32dp"
+                android:text="@string/elder_name_next" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 음성 입력 전체 화면 (가족 등록 관계 칸, AI 채팅과 같은 layout_ai_chat_voice) -->
+    <include layout="@layout/layout_ai_chat_voice" />
+</FrameLayout>

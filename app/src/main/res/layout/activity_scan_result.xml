@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위치/크기는 Figma 좌표에서 계산함. y는 top bar 아래(Figma y120)부터의 간격임.
+     정보 카드 box는 그림자 4dp를 포함하므로 본체(350x79)보다 사방 4dp 큼 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_scan_top_bar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="47dp">
+
+            <!-- ===== complete (scan_result_complete) ===== -->
+            <LinearLayout
+                android:id="@+id/group_complete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 사진 336x218 (x27, y121), 모서리 25 -->
+                <ImageView
+                    android:id="@+id/img_person"
+                    android:layout_width="match_parent"
+                    android:layout_height="218dp"
+                    android:layout_marginStart="27dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginEnd="27dp"
+                    android:background="@drawable/bg_image_box"
+                    android:clipToOutline="true"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop" />
+
+                <!-- 이름 + 나이/일치율 + 소리 버튼 (x37, y355, 321x82) -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="37dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="32dp"
+                    android:minHeight="82dp">
+
+                    <TextView
+                        android:id="@+id/txt_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="-0.01"
+                        android:maxWidth="251dp"
+                        android:maxLines="1"
+                        android:minHeight="58dp"
+                        android:textColor="@color/text"
+                        android:textSize="33sp"
+                        app:fontFamily="@font/nanum_square_round_extrabold" />
+
+                    <TextView
+                        android:id="@+id/txt_age_similarity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="29dp"
+                        android:layout_marginTop="53dp"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/text"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_regular" />
+
+                    <ImageView
+                        android:id="@+id/btn_sound_complete"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginStart="261dp"
+                        android:layout_marginTop="9dp"
+                        android:contentDescription="@string/cd_btn_sound"
+                        android:src="@drawable/ic_sound_speaker" />
+                </FrameLayout>
+
+                <!-- 정보 카드 1: 일정 (본체 x20, y462) -->
+                <LinearLayout
+                    android:id="@+id/card_calendar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="87dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="21dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_card_shadow_r29"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="19.78dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="35dp"
+                    android:paddingBottom="18dp">
+
+                    <FrameLayout
+                        android:layout_width="49.94dp"
+                        android:layout_height="49.94dp"
+                        android:background="@drawable/bg_tile_pink">
+
+                        <ImageView
+                            android:layout_width="33.29dp"
+                            android:layout_height="33.29dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/main_pink" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/txt_calendar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:layout_marginStart="17.28dp"
+                        android:layout_weight="1"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/text"
+                        android:textSize="18sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <!-- 정보 카드 2: 메모 (본체 y556) -->
+                <LinearLayout
+                    android:id="@+id/card_memo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="87dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_card_shadow_r29"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="19.78dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="35dp"
+                    android:paddingBottom="18dp">
+
+                    <FrameLayout
+                        android:layout_width="49.94dp"
+                        android:layout_height="49.94dp"
+                        android:background="@drawable/bg_tile_mint">
+
+                        <!-- Figma의 chat 아이콘은 ic_chat을 좌우로 뒤집은 것 -->
+                        <ImageView
+                            android:layout_width="30.36dp"
+                            android:layout_height="30.36dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:scaleX="-1"
+                            android:src="@drawable/ic_chat"
+                            app:tint="@color/main_mint" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/txt_memo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:layout_marginStart="17.28dp"
+                        android:layout_weight="1"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/text"
+                        android:textSize="18sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <!-- 메모 남기기 버튼 350x57 (x20, y669). 자리, 크기, 모양은 Figma의 AI 비서 버튼 자리와 같음.
+                     아이콘은 하단 탭 "기억 노트"와 같은 ic_notebook (글자색과 같게 칠함) -->
+                <LinearLayout
+                    android:id="@+id/btn_memo_leave"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_btn_mint_gradient"
+                    android:gravity="center"
+                    android:minHeight="57dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_notebook"
+                        app:tint="@color/card_background" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/btn_memo_leave"
+                        android:textColor="@color/card_background"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <!-- 다시 촬영하기 (y740). 아이콘 28 + 글자 상자 139가 가운데 -->
+                <LinearLayout
+                    android:id="@+id/btn_retake_complete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_btn_pink_gradient"
+                    android:gravity="center"
+                    android:minHeight="57dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_retake" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01"
+                        android:minWidth="139dp"
+                        android:text="@string/btn_retake"
+                        android:textColor="@color/card_background"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== warning (scan_result_warning) ===== -->
+            <LinearLayout
+                android:id="@+id/group_warning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 제목 + 부제 + 소리 버튼 (x37, y123, 321x82). 높이는 minHeight라 큰 글자에서
+                     제목이 버튼 옆에서 줄바꿈되고 부제가 잘리지 않음. 버튼은 제목 옆(오른쪽 끝)에 둠 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="37dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="32dp"
+                    android:minHeight="82dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_warning_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:letterSpacing="-0.01"
+                            android:minHeight="58dp"
+                            android:text="@string/scan_warning_title"
+                            android:textColor="@color/text"
+                            android:textSize="30sp"
+                            app:fontFamily="@font/nanum_square_round_extrabold" />
+
+                        <!-- Figma에서 부제는 제목 칸 아래 5dp 안쪽에서 시작함 -->
+                        <TextView
+                            android:id="@+id/txt_warning_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="-5dp"
+                            android:gravity="center_vertical"
+                            android:letterSpacing="-0.01"
+                            android:minHeight="29dp"
+                            android:text="@string/scan_warning_subtitle"
+                            android:textColor="@color/text"
+                            android:textSize="20sp"
+                            app:fontFamily="@font/nanum_square_round_regular" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/btn_sound_warning"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="9dp"
+                        android:contentDescription="@string/cd_btn_sound"
+                        android:src="@drawable/ic_sound_speaker" />
+                </LinearLayout>
+
+                <!-- 안내 카드 352x330 (x20, y233). 글자는 카드 x19부터 -->
+                <TextView
+                    android:id="@+id/txt_guidance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginEnd="18dp"
+                    android:background="@drawable/bg_card_info"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="-0.01"
+                    android:minHeight="330dp"
+                    android:paddingStart="19dp"
+                    android:paddingTop="32dp"
+                    android:paddingEnd="21dp"
+                    android:paddingBottom="32dp"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    app:fontFamily="@font/nanum_square_round_family"
+                    app:lineHeight="25sp" />
+
+                <!-- 새로 등록하기 (y667). 아이콘 29 + 3 + 글자 상자 124 -->
+                <LinearLayout
+                    android:id="@+id/btn_register_new"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="104dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_btn_mint_soft"
+                    android:gravity="center"
+                    android:minHeight="57dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="29dp"
+                        android:layout_height="29dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_record" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01"
+                        android:minWidth="124dp"
+                        android:text="@string/btn_register_new"
+                        android:textColor="@color/dark_mint"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <!-- 읽을 수 없는 등록일 때만: 그 분의 기억 노트(등록 삭제가 있는 화면)를 엶 -->
+                <LinearLayout
+                    android:id="@+id/btn_open_unreadable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_btn_mint_soft"
+                    android:gravity="center"
+                    android:minHeight="57dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_notebook"
+                        app:tint="@color/dark_mint" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/btn_open_unreadable"
+                        android:textColor="@color/dark_mint"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <!-- 다시 촬영하기 (y740) -->
+                <LinearLayout
+                    android:id="@+id/btn_retake_warning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_btn_pink_soft"
+                    android:gravity="center"
+                    android:minHeight="57dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_retake"
+                        app:tint="@color/dark_pink" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01"
+                        android:minWidth="139dp"
+                        android:text="@string/btn_retake"
+                        android:textColor="@color/dark_pink"
+                        android:textSize="20sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+</LinearLayout>

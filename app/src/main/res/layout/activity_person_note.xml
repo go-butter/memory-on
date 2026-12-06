@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 통합 메모 화면(읽기 전용). Figma에 프레임이 없는 디자인. 기존 화면 조각을 그대로 가져옴:
+     위 줄은 memo_detail, 사람 줄은 memo_write, 메모 card는 add_schedule card 3 (AI 메모 / 비밀 메모, 같은 라벨).
+     입력칸과 저장 버튼은 없고, 두 칸 다 TextView로 글만 보여 줌 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- top: memo_detail과 같음 (높이 50) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="3dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="13dp"
+            android:contentDescription="@string/cd_btn_back"
+            android:padding="17dp"
+            android:scaleX="-1"
+            android:src="@drawable/ic_next"
+            app:tint="@color/gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/nanum_square_round_extrabold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:text="@string/person_note_title"
+            android:textColor="@color/text"
+            android:textSize="27sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+            <!-- 맨 아래 32dp 틈. 내비게이션 바 높이는 root padding이 따로 더함 -->
+
+            <!-- 사람: memo_write와 같음 (사진 78, 그림자 포함 86), 날짜 없음 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="24dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_member_shadow"
+                    android:padding="4dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/img_photo"
+                        android:layout_width="78dp"
+                        android:layout_height="78dp"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Memory_on.MemberPhoto" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/text_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="11dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/nanum_square_round_extrabold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/text"
+                    android:textSize="27sp" />
+            </LinearLayout>
+
+            <!-- 메모 card: add_schedule card 3 (Figma 129:317)과 같은 값, 같은 hint 문구 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_input_card_shadow"
+                android:orientation="vertical"
+                android:padding="7dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="22dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="19dp"
+                    android:layout_marginEnd="15dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="9dp"
+                        android:layout_marginTop="1dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sparkle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:gravity="center_vertical"
+                        android:text="@string/add_schedule_label_ai_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_ai_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="11dp"
+                    android:layout_marginEnd="15dp"
+                    android:background="@drawable/bg_input_memo"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:includeFontPadding="false"
+                    android:minHeight="72dp"
+                    android:paddingStart="18dp"
+                    android:paddingTop="17dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    app:lineHeight="20sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginEnd="19dp"
+                    android:background="@color/light_gray" />
+
+                <!-- 비밀 메모: 잠금 아이콘 + 라벨, 글은 그대로 보임 (가리지 않음). 기기 밖으로 보내지 않음 (0011) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="22dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="15dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_lock" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="9dp"
+                        android:fontFamily="@font/nanum_square_round_bold"
+                        android:gravity="center_vertical"
+                        android:text="@string/add_schedule_label_secret_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_secret_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="11.5dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="18.5dp"
+                    android:background="@drawable/bg_input_memo"
+                    android:fontFamily="@font/nanum_square_round_bold"
+                    android:includeFontPadding="false"
+                    android:minHeight="72dp"
+                    android:paddingStart="18dp"
+                    android:paddingTop="17dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    app:lineHeight="20sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

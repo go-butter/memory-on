@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 카드 그림자 근사 (offset 0, blur 4, black 0.17)
+     바깥 4dp 안에 4겹을 1dp씩 안쪽으로 깔고, 반지름은 겹마다 +1dp.
+     겹 alpha는 blur 가장자리 값 0.17/2 근처에서 1px 띠별 누적 alpha가 Gaussian과 맞도록 계산함.
+     바깥 겹부터 #02, #03, #05, #08 (누적 약 0.008 ~ 0.069). 본체가 불투명해서 안쪽 겹은 안 보임.
+     카드 margin 4dp와 맞춤. 모든 카드 공용. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_4" />
+            <corners android:radius="29dp" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_3" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_2" />
+            <corners android:radius="27dp" />
+        </shape>
+    </item>
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_card_1" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="@color/card_background"
+                android:endColor="@color/card_bottom" />
+            <corners android:radius="25dp" />
+        </shape>
+    </item>
+</layer-list>

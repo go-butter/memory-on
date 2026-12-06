@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- register Figma 프레임 (144:1140). 한 장짜리 스크롤 화면. 글자는 sp, 높이는 wrap_content/minHeight.
+     Figma와 다른 점: 전화번호 칸 없음, 사진별 결과와 등록된 가족 목록이 더 있음.
+     카드는 입력 card 그림자(bg_input_card_shadow)를 쓰고, 그림자 바깥 7dp만큼 옆 margin을 -7dp로 둬서 본체가 Figma 위치에 옴 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+<ScrollView
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/layout_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="23dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="23dp"
+        android:paddingBottom="32dp">
+
+        <!-- 위쪽: 취소 / 등록하기 / 저장 (Figma top 145:1946) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minWidth="64dp"
+                android:minHeight="48dp"
+                android:text="@string/register_cancel"
+                android:textColor="@color/dark_mint"
+                android:textSize="18sp"
+                app:fontFamily="@font/nanum_square_round_extrabold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/register_title"
+                android:textColor="@color/text"
+                android:textSize="27sp"
+                app:fontFamily="@font/nanum_square_round_extrabold" />
+
+            <TextView
+                android:id="@+id/btn_save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minWidth="64dp"
+                android:minHeight="48dp"
+                android:text="@string/register_save"
+                android:textColor="@color/dark_mint"
+                android:textSize="18sp"
+                app:fontFamily="@font/nanum_square_round_extrabold" />
+        </LinearLayout>
+
+        <!-- person_image 114x114: 큰 원 + 사람 아이콘, 오른쪽 아래 카메라 버튼 (Figma 144:1270) -->
+        <FrameLayout
+            android:id="@+id/btn_camera"
+            android:layout_width="114dp"
+            android:layout_height="114dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="28dp"
+            android:contentDescription="@string/cd_register_pick_photo">
+
+            <ImageView
+                android:id="@+id/img_person_preview"
+                android:layout_width="114dp"
+                android:layout_height="114dp"
+                android:background="@drawable/bg_register_circle"
+                android:clipToOutline="true"
+                android:contentDescription="@string/cd_register_person_photo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_reg_person_default" />
+
+            <ImageView
+                android:layout_width="114dp"
+                android:layout_height="114dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_reg_camera_badge" />
+        </FrameLayout>
+
+        <!-- 사진 등록하기 (Figma register_pic_btn 345x55, 모서리 14, 글자 #1BA293 Bold 20) -->
+        <TextView
+            android:id="@+id/btn_pick_photo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="19dp"
+            android:background="@drawable/bg_register_btn_pick"
+            android:gravity="center"
+            android:minHeight="55dp"
+            android:text="@string/register_btn_pick_photo"
+            android:textColor="@color/dark_mint"
+            android:textSize="20sp"
+            app:fontFamily="@font/nanum_square_round_bold" />
+
+        <!-- 기본 정보 (Figma register_personal 144:1299) -->
+        <TextView
+            style="@style/RegisterSection"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/register_section_basic" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-7dp"
+            android:layout_marginEnd="-7dp"
+            android:background="@drawable/bg_input_card_shadow"
+            android:orientation="vertical"
+            android:padding="7dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="19dp"
+                android:paddingEnd="19dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <!-- 이름 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reg_name" />
+
+                    <TextView
+                        style="@style/RegisterRowLabel"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/register_name_label"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/edit_name"
+                        style="@style/RegisterRowValue"
+                        android:hint="@string/register_name_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName"
+                        android:maxLines="1" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_gray" />
+
+                <!-- 관계: 바로 쓸 수 있고, 오른쪽 화살표를 누르면 선택 목록(직접 입력, 음성 입력 포함)이 뜸 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reg_people"
+                        android:layout_marginStart="1dp" />
+
+                    <TextView
+                        style="@style/RegisterRowLabel"
+                        android:layout_marginStart="15dp"
+                        android:text="@string/register_relation_label" />
+
+                    <EditText
+                        android:id="@+id/edit_relation"
+                        style="@style/RegisterRowValue"
+                        android:hint="@string/register_relation_select"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1" />
+
+                    <!-- 목록 열기 버튼: 손가락으로 누르기 쉽게 48dp 이상 -->
+                    <FrameLayout
+                        android:id="@+id/btn_relation_list"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/register_relation_label">
+
+                        <ImageView
+                            android:layout_width="10dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_reg_next" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/light_gray" />
+
+                <!-- 나이 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reg_calendar" />
+
+                    <TextView
+                        style="@style/RegisterRowLabel"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/register_age_label" />
+
+                    <EditText
+                        android:id="@+id/edit_age"
+                        style="@style/RegisterRowValue"
+                        android:hint="@string/register_name_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:maxLines="1" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txt_name_notice"
+            style="@style/RegisterNotice"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/sub_text"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txt_honorific_error"
+            style="@style/RegisterNotice"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/main_pink"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txt_age_error"
+            style="@style/RegisterNotice"
+            android:layout_marginStart="6dp"
+            android:text="@string/register_age_invalid"
+            android:textColor="@color/main_pink"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- 기억 노트 (Figma register_memo 145:1335) -->
+        <TextView
+            style="@style/RegisterSection"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="28dp"
+            android:text="@string/register_section_memo" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-7dp"
+            android:layout_marginEnd="-7dp"
+            android:background="@drawable/bg_input_card_shadow"
+            android:orientation="vertical"
+            android:padding="7dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="32dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reg_sparkle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:text="@string/register_ai_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/edit_ai_memo"
+                    style="@style/RegisterMemoInput"
+                    android:hint="@string/register_ai_memo_hint"
+                    android:importantForAutofill="no" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@color/light_gray" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="32dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="11dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reg_lock" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/register_secret_memo"
+                        android:textColor="@color/text"
+                        android:textSize="19sp"
+                        app:fontFamily="@font/nanum_square_round_bold" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/edit_secret_memo"
+                    style="@style/RegisterMemoInput"
+                    android:hint="@string/register_secret_memo_hint"
+                    android:importantForAutofill="no" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+
+    <!-- 사진 페이지(RegisterPhotosFragment)가 이 위에 얹힘 -->
+    <FrameLayout
+        android:id="@+id/photo_page_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 관계 "음성 입력" 전체 화면 (AI 채팅과 같은 layout_ai_chat_voice, VoiceInputHelper) -->
+    <include layout="@layout/layout_ai_chat_voice" />
+</FrameLayout>

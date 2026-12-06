@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 버튼 gradient. Figma 값과 정확히 같지는 않음 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#FFB395"
+        android:endColor="#FD8362" />
+    <corners android:radius="45.5dp" />
+</shape>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하단 탭 위쪽 가장자리 그림자 근사 (offset 0, blur 4, black 0.25)
+     위쪽 4dp 안에 4겹, 겹마다 1dp씩 아래로, 반지름 +1dp.
+     좌우/아래 그림자는 화면 밖이라 생략함.
+     바깥 겹부터 #03, #04, #08, #0C (누적 약 0.010 ~ 0.101). 본체 흰색은 불투명. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_edge_4" />
+            <corners
+                android:topLeftRadius="19dp"
+                android:topRightRadius="19dp" />
+        </shape>
+    </item>
+    <item android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_edge_3" />
+            <corners
+                android:topLeftRadius="18dp"
+                android:topRightRadius="18dp" />
+        </shape>
+    </item>
+    <item android:top="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_edge_2" />
+            <corners
+                android:topLeftRadius="17dp"
+                android:topRightRadius="17dp" />
+        </shape>
+    </item>
+    <item android:top="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/shadow_edge_1" />
+            <corners
+                android:topLeftRadius="16dp"
+                android:topRightRadius="16dp" />
+        </shape>
+    </item>
+    <item android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners
+                android:topLeftRadius="15dp"
+                android:topRightRadius="15dp" />
+        </shape>
+    </item>
+</layer-list>

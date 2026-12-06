@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma memo_write mike_icon (112:293): 102x102 분홍 gradient 원 + 흰 마이크 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="102dp"
+    android:height="102dp"
+    android:viewportWidth="102"
+    android:viewportHeight="102">
+  <path android:pathData="M51,51m-51,0a51,51 0,1 1,102 0a51,51 0,1 1,-102 0">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:startX="51"
+          android:startY="0"
+          android:endX="51"
+          android:endY="102"
+          android:type="linear">
+        <item android:offset="0" android:color="#FFFFB496"/>
+        <item android:offset="1" android:color="#FFFD805F"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path
+      android:pathData="M52.0852,72.2247V81.0213H47.7447V72.2247C42.7771,71.6894 38.1825,69.3369 34.8442,65.6193C31.5059,61.9018 29.6594,57.0816 29.6596,52.0851V46.2979H34.0001V52.0851C34.0001,56.306 35.6768,60.3541 38.6614,63.3387C41.646,66.3233 45.6941,68 49.9149,68C54.1358,68 58.1839,66.3233 61.1685,63.3387C64.1531,60.3541 65.8298,56.306 65.8298,52.0851V46.2979H70.1703V52.0851C70.1705,57.0816 68.324,61.9018 64.9857,65.6193C61.6474,69.3369 57.0528,71.6894 52.0852,72.2247ZM38.3405,34.7234C38.3405,31.6537 39.5599,28.7097 41.7306,26.5391C43.9012,24.3684 46.8452,23.149 49.9149,23.149C52.9847,23.149 55.9287,24.3684 58.0993,26.5391C60.27,28.7097 61.4894,31.6537 61.4894,34.7234V52.0851C61.4894,55.1549 60.27,58.0989 58.0993,60.2695C55.9287,62.4402 52.9847,63.6596 49.9149,63.6596C46.8452,63.6596 43.9012,62.4402 41.7306,60.2695C39.5599,58.0989 38.3405,55.1549 38.3405,52.0851V34.7234Z"
+      android:fillColor="#FFF3EE"
+      android:fillType="evenOdd"/>
+</vector>
